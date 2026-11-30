@@ -10,8 +10,9 @@ namespace SalesInventory.BusinessLogic.Controller;
 
     public static readonly string[] DigitalFormats = { "Email PDF", "SMS Link" };
     private const int W = 42;
+    public const int PaperWidth = W;   // characters per line
 
-   
+
 
     public static string ComposeTaxInfo(string option, string tin)
     {
@@ -22,7 +23,7 @@ namespace SalesInventory.BusinessLogic.Controller;
         }
         return option;
     }
-
+    public string OriginalTaxInfo(int saleId) => ReceiptRepository.OriginalTaxInfo(saleId) ?? "";
     public string Build(Sale s, string taxInfo, bool duplicate, string note = null)
     {
         var sb = new StringBuilder();
@@ -67,9 +68,8 @@ namespace SalesInventory.BusinessLogic.Controller;
         if (!string.IsNullOrWhiteSpace(note)) sb.AppendLine(Trim("Note: " + note));
         if (s.Status == "Voided") sb.AppendLine(C("*** VOIDED ***"));
         sb.AppendLine();
-        sb.AppendLine(C("*" + s.InvoiceNo + "*"));
         sb.AppendLine(C("Thank you!"));
-        return sb.ToString();
+        return sb.ToString().TrimEnd();   // no trailing blank lines
     }
 
 
@@ -77,11 +77,9 @@ namespace SalesInventory.BusinessLogic.Controller;
         ReceiptRepository.Save(s.SaleId, s.InvoiceNo, "Physical Thermal Print", null, taxInfo, content, false, "Generated", null, Session.Current.UserId);
 
     /// <summary>A reprint after checkout. The cashier must re-enter their own password first.</summary>
-    public int LogDuplicate(Sale s, string content, string taxInfo, string password)
-    {
-        new AuthController().VerifyCurrentPassword(password);
-        return ReceiptRepository.Save(s.SaleId, s.InvoiceNo, "Physical Thermal Print", null, taxInfo, content, true, "Reprinted", "Duplicate copy", Session.Current.UserId);
-    }
+    /// <summary>Logs a reprint after checkout. No password is required.</summary>
+    public int LogDuplicate(Sale s, string content, string taxInfo) =>
+        ReceiptRepository.Save(s.SaleId, s.InvoiceNo, "Physical Thermal Print", null, taxInfo, content, true, "Reprinted", "Duplicate copy", Session.Current.UserId);
 
     public int SaveReplacement(Sale s, string content, string taxInfo, string reason, User admin)
     {
@@ -115,4 +113,5 @@ namespace SalesInventory.BusinessLogic.Controller;
         ReceiptRepository.Save(s.SaleId, s.InvoiceNo, format, destination.Trim(), taxInfo, content, false, "Sent (snapshot saved)", null, Session.Current.UserId);
         return path;
     }
+
 }

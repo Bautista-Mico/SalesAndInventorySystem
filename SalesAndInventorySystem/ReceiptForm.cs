@@ -4,6 +4,7 @@ namespace SalesInventory.UI;
 /// <summary>Receipt preview + print / digital delivery (see the Receipt Management sketch).</summary>
 public partial class ReceiptForm : Form
 {
+
     private readonly ReceiptController _ctl = new();
     private readonly Sale _sale;
     private readonly bool _duplicate;
@@ -93,12 +94,14 @@ public partial class ReceiptForm : Form
     private void Replacement() => Ui.Guard(() =>
     {
         EnsureSaved();
-        using var a = new AuthorizationForm("Issuing a replacement receipt / changing tax details needs administrator verification.", Roles.Administrator);
-        if (a.ShowDialog(this) != DialogResult.OK) return;
         var reason = PromptForm.Ask(this, "Modification reason", "Reason for the replacement (e.g. Corporate Tax Detail Adjust):");
         if (string.IsNullOrWhiteSpace(reason)) return;
-        var tin = PromptForm.Ask(this, "Tax details", "Business TIN to print on the replacement (leave blank for VAT-In):");
+        var tin = PromptForm.Ask(this, "Tax details", "Business TIN to print on the replacement (leave blank for none):");
         if (tin == null) return;
+        _taxInfo = string.IsNullOrWhiteSpace(tin) ? "" : ReceiptController.ComposeTaxInfo("Business TIN", tin);
+        _content = _ctl.Build(_sale, _taxInfo, true, "Replacement: " + reason.Trim());
+        txtPreview.Text = _content;
+        _ctl.SaveReplacement(_sale, _content, _taxInfo, reason, Session.Current);
         Ui.Info("Replacement receipt generated and logged.");
     });
 }

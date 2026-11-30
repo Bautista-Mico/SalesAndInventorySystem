@@ -26,7 +26,6 @@ namespace SalesInventory.UI
             txtSearch = new TextBox();
             btnAdd = new Button();
             btnRemoveLine = new Button();
-            btnOverride = new Button();
             btnClear = new Button();
             pnlRight = new Panel();
             lblCustomer = new Label();
@@ -69,7 +68,7 @@ namespace SalesInventory.UI
             tlpRoot.Name = "tlpRoot";
             tlpRoot.RowCount = 1;
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpRoot.Size = new Size(1198, 290);
+            tlpRoot.Size = new Size(558, 523);
             tlpRoot.TabIndex = 0;
             // 
             // tlpLeft
@@ -84,7 +83,7 @@ namespace SalesInventory.UI
             tlpLeft.RowCount = 2;
             tlpLeft.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpLeft.RowStyles.Add(new RowStyle(SizeType.Absolute, 112F));
-            tlpLeft.Size = new Size(832, 284);
+            tlpLeft.Size = new Size(192, 517);
             tlpLeft.TabIndex = 0;
             // 
             // splitMain
@@ -100,8 +99,8 @@ namespace SalesInventory.UI
             // splitMain.Panel2
             // 
             splitMain.Panel2.Controls.Add(dgvCart);
-            splitMain.Size = new Size(826, 166);
-            splitMain.SplitterDistance = 273;
+            splitMain.Size = new Size(186, 399);
+            splitMain.SplitterDistance = 61;
             splitMain.TabIndex = 0;
             // 
             // dgvProducts
@@ -119,7 +118,7 @@ namespace SalesInventory.UI
             dgvProducts.ReadOnly = true;
             dgvProducts.RowHeadersVisible = false;
             dgvProducts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvProducts.Size = new Size(273, 166);
+            dgvProducts.Size = new Size(61, 399);
             dgvProducts.TabIndex = 1;
             // 
             // dgvCart
@@ -136,7 +135,7 @@ namespace SalesInventory.UI
             dgvCart.Name = "dgvCart";
             dgvCart.RowHeadersVisible = false;
             dgvCart.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCart.Size = new Size(549, 166);
+            dgvCart.Size = new Size(121, 399);
             dgvCart.TabIndex = 2;
             // 
             // flpActions
@@ -146,13 +145,12 @@ namespace SalesInventory.UI
             flpActions.Controls.Add(txtSearch);
             flpActions.Controls.Add(btnAdd);
             flpActions.Controls.Add(btnRemoveLine);
-            flpActions.Controls.Add(btnOverride);
             flpActions.Controls.Add(btnClear);
             flpActions.Dock = DockStyle.Fill;
-            flpActions.Location = new Point(3, 175);
+            flpActions.Location = new Point(3, 408);
             flpActions.Name = "flpActions";
             flpActions.Padding = new Padding(10, 10, 10, 0);
-            flpActions.Size = new Size(826, 106);
+            flpActions.Size = new Size(186, 106);
             flpActions.TabIndex = 1;
             // 
             // txtSearch
@@ -167,7 +165,7 @@ namespace SalesInventory.UI
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(523, 13);
+            btnAdd.Location = new Point(13, 50);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(75, 23);
             btnAdd.TabIndex = 1;
@@ -176,25 +174,16 @@ namespace SalesInventory.UI
             // 
             // btnRemoveLine
             // 
-            btnRemoveLine.Location = new Point(604, 13);
+            btnRemoveLine.Location = new Point(94, 50);
             btnRemoveLine.Name = "btnRemoveLine";
             btnRemoveLine.Size = new Size(75, 23);
             btnRemoveLine.TabIndex = 2;
             btnRemoveLine.Text = "REMOVE";
             btnRemoveLine.Click += btnRemoveLine_Click;
             // 
-            // btnOverride
-            // 
-            btnOverride.Location = new Point(685, 13);
-            btnOverride.Name = "btnOverride";
-            btnOverride.Size = new Size(106, 23);
-            btnOverride.TabIndex = 3;
-            btnOverride.Text = "OVERRIDE";
-            btnOverride.Click += btnOverride_Click;
-            // 
             // btnClear
             // 
-            btnClear.Location = new Point(13, 50);
+            btnClear.Location = new Point(13, 79);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(105, 23);
             btnClear.TabIndex = 4;
@@ -222,9 +211,9 @@ namespace SalesInventory.UI
             pnlRight.Controls.Add(btnRecall);
             pnlRight.Controls.Add(btnPay);
             pnlRight.Dock = DockStyle.Fill;
-            pnlRight.Location = new Point(841, 3);
+            pnlRight.Location = new Point(201, 3);
             pnlRight.Name = "pnlRight";
-            pnlRight.Size = new Size(354, 284);
+            pnlRight.Size = new Size(354, 517);
             pnlRight.TabIndex = 1;
             // 
             // lblCustomer
@@ -270,6 +259,7 @@ namespace SalesInventory.UI
             btnApply.Name = "btnApply";
             btnApply.Size = new Size(75, 23);
             btnApply.TabIndex = 5;
+            btnApply.Text = "APPLY";
             btnApply.Click += btnApply_Click;
             // 
             // lblSubtotalCaption
@@ -368,7 +358,7 @@ namespace SalesInventory.UI
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(tlpRoot);
             Name = "PosPage";
-            Size = new Size(1238, 330);
+            Size = new Size(598, 563);
             tlpRoot.ResumeLayout(false);
             tlpLeft.ResumeLayout(false);
             splitMain.Panel1.ResumeLayout(false);
@@ -430,7 +420,6 @@ namespace SalesInventory.UI
         private TextBox txtSearch;
         private Button btnAdd;
         private Button btnRemoveLine;
-        private Button btnOverride;
         private Button btnClear;
         private Panel pnlRight;
         private Label lblCustomer;
