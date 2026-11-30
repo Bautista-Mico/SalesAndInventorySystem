@@ -18,7 +18,7 @@ public partial class ProductEditForm : Form
         Text = _isNew ? "Add product" : "Edit product";
 
         cmbUom.Items.AddRange(ProductController.UnitsOfMeasure.Cast<object>().ToArray()); cmbUom.SelectedIndex = 0;
-        cmbTax.Items.AddRange(ProductController.TaxGroups.Cast<object>().ToArray()); cmbTax.SelectedIndex = 0;
+        
 
         if (Ui.InDesigner) return;
         var cats = _ctl.Categories(); cmbCategory.DataSource = cats;
@@ -39,16 +39,13 @@ public partial class ProductEditForm : Form
         {
             cmbCategory.SelectedItem = ((List<Category>)cmbCategory.DataSource).FirstOrDefault(c => c.CategoryId == p.CategoryId);
             cmbSupplier.SelectedItem = ((List<Supplier>)cmbSupplier.DataSource).FirstOrDefault(s => s.SupplierId == (p.SupplierId ?? 0));
-            cmbUom.SelectedItem = p.UnitOfMeasure; cmbTax.SelectedItem = p.TaxGroup;
             numCost.Value = p.UnitCost; numPrice.Value = p.SellingPrice; numQty.Value = p.QtyOnHand; numReorder.Value = Math.Max(1, p.ReorderPoint);
-            chkDiscount.Checked = p.DiscountEligible; _imagePath = p.ImagePath;
             try { if (!string.IsNullOrEmpty(p.ImagePath) && File.Exists(p.ImagePath)) { using var fs0 = new FileStream(p.ImagePath, FileMode.Open, FileAccess.Read); using var tmp0 = Image.FromStream(fs0); picProduct.Image = new Bitmap(tmp0); } } catch { }
         }
         // Who may change what
         txtSku.ReadOnly = !_isNew;
-        numQty.Enabled = _isNew;                               // later quantity changes go through Stock Update (with reason codes)
-        bool canPrice = Permissions.CanEditCatalog || _isNew; // inventory staff may price new items but not re-price existing ones
-        numPrice.Enabled = cmbTax.Enabled = chkDiscount.Enabled = canPrice;
+        numQty.Enabled = _isNew;                               
+        bool canPrice = Permissions.CanEditCatalog || _isNew;
         numCost.Enabled = Permissions.CanViewCost;
     }
 
@@ -94,8 +91,6 @@ public partial class ProductEditForm : Form
             UnitOfMeasure = cmbUom.Text,
             UnitCost = numCost.Value,
             SellingPrice = numPrice.Value,
-            TaxGroup = cmbTax.Text,
-            DiscountEligible = chkDiscount.Checked,
             ImagePath = _imagePath,
             StorageLocation = txtLocation.Text,
             QtyOnHand = (int)numQty.Value,

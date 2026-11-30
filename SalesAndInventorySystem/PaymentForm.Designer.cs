@@ -27,7 +27,6 @@
             lblDue = new Label();
             pnlMid = new Panel();
             btnCash = new Button();
-            btnCard = new Button();
             lblCaption = new Label();
             txtInput = new TextBox();
             btnAux = new Button();
@@ -91,7 +90,6 @@
             pnlMid.BackColor = Color.White;
             pnlMid.BorderStyle = BorderStyle.FixedSingle;
             pnlMid.Controls.Add(btnCash);
-            pnlMid.Controls.Add(btnCard);
             pnlMid.Controls.Add(lblCaption);
             pnlMid.Controls.Add(txtInput);
             pnlMid.Controls.Add(btnAux);
@@ -112,28 +110,11 @@
             btnCash.Location = new Point(14, 14);
             btnCash.Margin = new Padding(0);
             btnCash.Name = "btnCash";
-            btnCash.Size = new Size(221, 52);
+            btnCash.Size = new Size(470, 52);
             btnCash.TabIndex = 0;
             btnCash.Text = "Cash";
             btnCash.UseVisualStyleBackColor = false;
             btnCash.Click += btnCash_Click;
-            // 
-            // btnCard
-            // 
-            btnCard.BackColor = Color.FromArgb(226, 232, 240);
-            btnCard.Cursor = Cursors.Hand;
-            btnCard.FlatAppearance.BorderSize = 0;
-            btnCard.FlatStyle = FlatStyle.Flat;
-            btnCard.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnCard.ForeColor = Color.FromArgb(30, 41, 59);
-            btnCard.Location = new Point(256, 14);
-            btnCard.Margin = new Padding(0);
-            btnCard.Name = "btnCard";
-            btnCard.Size = new Size(228, 52);
-            btnCard.TabIndex = 1;
-            btnCard.Text = "Card";
-            btnCard.UseVisualStyleBackColor = false;
-            btnCard.Click += btnCard_Click;
             // 
             // lblCaption
             // 
@@ -231,8 +212,6 @@
         private System.Windows.Forms.Label lblDue;
         private System.Windows.Forms.Panel pnlMid;
         private System.Windows.Forms.Button btnCash;
-        private System.Windows.Forms.Button btnCard;
-        private System.Windows.Forms.Button btnWallet;
         private System.Windows.Forms.Label lblCaption;
         private System.Windows.Forms.TextBox txtInput;
         private System.Windows.Forms.Button btnAux;

@@ -18,20 +18,18 @@ public partial class MainForm : Form, IMessageFilter
         InitializeComponent();
         if (Ui.InDesigner) return;
         var user = Session.Current;
-        lblUser.Text = user.FullName + "\n" + user.RoleDisplay;
+        lblUser.Text = user.RoleDisplay;
 
         // The sidebar buttons depend on the signed-in role, so they are the one part built in code.
         var items = new List<(string Key, string Text, bool Visible, Func<BasePage> Make)>
-        {
-            ("dash", "Dashboard", true, () => new DashboardPage(this)),
-            ("pos", "Point of Sale", Permissions.CanSell, () => new PosPage()),
-            ("catalog", "Product Catalog", true, () => new ProductsPage(ProductsMode.Catalog)),
-            ("inventory", "Inventory", Permissions.CanEditInventory, () => new ProductsPage(ProductsMode.Inventory)),
-            ("stock", "Stock Update", true, () => new StockPage()),
-            ("trans", "Receipts & Transactions", Permissions.CanViewTransactions, () => new TransactionsPage()),
-            ("reports", "Reports & Analytics", Permissions.CanViewReports, () => new ReportsPage()),
-            ("users", "Users", Permissions.CanManageUsers, () => new UsersPage()),
-        };
+{
+    ("dash", "Dashboard", true, () => new DashboardPage(this)),
+    ("pos", "Point of Sale", Permissions.CanSell, () => new PosPage()),
+    ("inventory", "Inventory", true, () => new ProductsPage(ProductsMode.Inventory)),
+    ("stock", "Stock Update", true, () => new StockPage()),
+    ("trans", "Receipts & Transactions", Permissions.CanViewTransactions, () => new TransactionsPage()),
+    ("users", "Users", Permissions.CanManageUsers, () => new UsersPage()),
+};
         foreach (var (key, text, visible, make) in items)
         {
             if (!visible) continue;

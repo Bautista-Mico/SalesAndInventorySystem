@@ -1,21 +1,50 @@
 namespace SalesInventory.UI;
 
-/// <summary>Point of Sale: cart on the left, customer / totals / pay on the right (see the Sales Processing sketch).</summary>
+/// <summary>Point of Sale: available items (left), cart (middle), customer / totals / pay (right).</summary>
 public partial class PosPage : BasePage
 {
     private readonly SalesController _sales = new();
     private readonly AuthController _auth = new();
+    private readonly ProductController _products = new();
 
     public override string PageTitle => "Point of Sale";
 
     public PosPage()
     {
         InitializeComponent();
+        if (Ui.InDesigner) return;
 
-        // ----- cart -----
-        cmbCustomerType.Items.AddRange(SalesController.CustomerTypes.Cast<object>().ToArray());
-        cmbCustomerType.SelectedIndex = 0;
+        // Split the grids about 40% / 60% once the form has its real size.
+        Load += (s, e) =>
+        {
+            splitMain.Panel1MinSize = 150;
+            splitMain.Panel2MinSize = 150;
+            int d = splitMain.Width * 2 / 5;
+            if (d >= splitMain.Panel1MinSize && d <= splitMain.Width - splitMain.Panel2MinSize)
+                splitMain.SplitterDistance = d;
+        };
+
+        // ----- available items (left) -----
+        dgvProducts.AutoGenerateColumns = false;
+        Ui.Col(dgvProducts, "SKU", "SKU", null, 0.9f);
+        Ui.Col(dgvProducts, "Item", "Name", null, 2.2f);
+        Ui.Col(dgvProducts, "Price", "SellingPrice", "N2", 0.8f, true);
+        Ui.Col(dgvProducts, "In stock", "QtyOnHand", null, 0.7f, true);
+        dgvProducts.CellDoubleClick += (s, e) =>
+        {
+            if (e.RowIndex >= 0 && dgvProducts.Rows[e.RowIndex].DataBoundItem is Product p)
+                Ui.Guard(() => { _sales.AddProduct(p); UpdateTotals(); });
+        };
+
+        // ----- cart (middle) -----
         dgvCart.AutoGenerateColumns = false;
+        Ui.Col(dgvCart, "SKU", "SKU", null, 0.9f);
+        Ui.Col(dgvCart, "Item", "ProductName", null, 2.4f);
+        Ui.Col(dgvCart, "Qty", "Quantity", null, 0.6f, true);
+        Ui.Col(dgvCart, "Unit price", "UnitPrice", "N2", 0.9f, true);
+        Ui.Col(dgvCart, "Discount", "Discount", "N2", 0.8f, true);
+        Ui.Col(dgvCart, "Total", "LineTotal", "N2", 1.0f, true);
+        foreach (DataGridViewColumn c in dgvCart.Columns) c.ReadOnly = c.DataPropertyName != "Quantity";
         dgvCart.DataSource = _sales.Cart;
         dgvCart.CellValidating += (s, e) =>
         {
@@ -24,6 +53,10 @@ public partial class PosPage : BasePage
             { e.Cancel = true; Ui.Warn("Quantities must be positive whole numbers."); }
         };
         dgvCart.CellEndEdit += (s, e) => BeginInvoke(new Action(() => Ui.Guard(() => { var w = _sales.ClampQuantities(); if (w != null) Ui.Warn(w); Refresh(); })));
+
+        // ----- customer -----
+        cmbCustomerType.Items.AddRange(SalesController.CustomerTypes.Cast<object>().ToArray());
+        cmbCustomerType.SelectedIndex = 0;
         txtSearch.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; AddFromSearch(); } };
 
         UpdateTotals();
@@ -38,12 +71,21 @@ public partial class PosPage : BasePage
     private void btnRecall_Click(object sender, EventArgs e) => Recall();
     private void btnPay_Click(object sender, EventArgs e) => Pay();
 
-    public override void OnActivated() => txtSearch.Focus();
+    /// <summary>Reloads the available-items list each time the screen opens (active products with stock on hand).</summary>
+    public override void OnActivated()
+    {
+        txtSearch.Focus();
+        Ui.Guard(() => dgvProducts.DataSource =
+            _products.Search(null, null, false, false).Where(p => p.QtyOnHand > 0).ToList());
+    }
 
     private void UpdateTotals()
     {
         var t = _sales.Totals;
-        lblSubtotal.Text = Ui.Money(t.Subtotal); lblDiscount.Text = "-" + Ui.Money(t.Discount); lblVat.Text = Ui.Money(t.Vat); lblTotal.Text = Ui.Money(t.Total);
+        lblSubtotal.Text = Ui.Money(t.Subtotal);
+        lblDiscount.Text = "-" + Ui.Money(t.Discount);
+        lblVat.Text = Ui.Money(t.Vat);
+        lblTotal.Text = Ui.Money(t.Total);
         dgvCart.Refresh();
     }
 
@@ -103,6 +145,7 @@ public partial class PosPage : BasePage
             using var rf = new ReceiptForm(pf.Result, false);
             rf.ShowDialog(this);
             txtSearch.Focus();
+            OnActivated();   // refresh stock quantities after the sale
         }
     });
 

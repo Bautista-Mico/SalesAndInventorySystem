@@ -63,8 +63,6 @@ public class SalesController
 
     public void SetCustomer(string type, string reference, string code)
     {
-        if ((type == "Student" || type == "Staff") && string.IsNullOrWhiteSpace(reference))
-            throw new BusinessRuleException("A Student / Staff ID is required for this customer type.");
         DiscountPercent = PricingService.PercentFor(type, code);
         CustomerType = type;
         CustomerRef = string.IsNullOrWhiteSpace(reference) ? null : reference.Trim();

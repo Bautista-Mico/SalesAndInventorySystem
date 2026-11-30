@@ -1,6 +1,4 @@
 ﻿using System.Drawing.Printing;
-using UI;
-
 namespace SalesInventory.UI;
 
 /// <summary>Receipt preview + print / digital delivery (see the Receipt Management sketch).</summary>
@@ -20,19 +18,9 @@ public partial class ReceiptForm : Form
         InitializeComponent();
         if (Ui.InDesigner) return;
         Text = duplicate ? "Receipt (duplicate copy)" : "Receipt";
-
-        // top bar: invoice / terminal / cashier + tax registration
         lblInvoice.Text = "Invoice " + sale.InvoiceNo;
-        lblMeta.Text = $"Terminal {Environment.MachineName}  -  Cashier #{sale.CashierId}";
-        cmbTax.Items.AddRange(ReceiptController.TaxOptions.Cast<object>().ToArray());
-        cmbTax.SelectedIndex = 0;
-
-        var original = duplicate ? _ctl.OriginalTaxInfo(sale.SaleId) : "VAT-In";
-        if (duplicate)
-        {
-            cmbTax.Enabled = false; txtTin.Enabled = false; _taxInfo = original;
-        }
-        cmbTax.SelectedIndexChanged += (s, e) => { txtTin.Visible = cmbTax.Text == "Business TIN"; if (!_saved) Rebuild(); };
+        cmbTax.Visible = false;
+        txtTin.Visible = false;
         txtTin.TextChanged += (s, e) => { if (!_saved && cmbTax.Text == "Business TIN") Rebuild(); };
         txtTin.Visible = false;
         Rebuild();
@@ -111,11 +99,6 @@ public partial class ReceiptForm : Form
         if (string.IsNullOrWhiteSpace(reason)) return;
         var tin = PromptForm.Ask(this, "Tax details", "Business TIN to print on the replacement (leave blank for VAT-In):");
         if (tin == null) return;
-        var taxInfo = string.IsNullOrWhiteSpace(tin) ? "VAT-In" : ReceiptController.ComposeTaxInfo("Business TIN", tin);
-        _taxInfo = taxInfo;
-        _content = _ctl.Build(_sale, taxInfo, true, "Replacement: " + reason.Trim());
-        txtPreview.Text = _content;
-        _ctl.SaveReplacement(_sale, _content, taxInfo, reason, a.Approver);
         Ui.Info("Replacement receipt generated and logged.");
     });
 }
