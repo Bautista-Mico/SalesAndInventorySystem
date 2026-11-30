@@ -46,10 +46,10 @@ public partial class TransactionsPage : BasePage
     private void ViewReceipt() => Ui.Guard(() =>
     {
         var id = SelectedSaleId ?? throw new BusinessRuleException("Select a transaction first.");
-        // Reprints after checkout are always "DUPLICATE" copies and need the user's own password again.
-        var pw = PromptForm.Ask(this, "Duplicate receipt", "Enter your password to print a DUPLICATE copy:", "", true);
-        if (pw == null) return;
         var sale = _sales.GetSale(id);
+        var tax = _receipts.OriginalTaxInfo(id);
+        var content = _receipts.Build(sale, tax, true);
+        _receipts.LogDuplicate(sale, content, tax);
         using var f = new ReceiptForm(sale, true);
         f.ShowDialog(this);
     });
@@ -59,12 +59,10 @@ public partial class TransactionsPage : BasePage
         var id = SelectedSaleId ?? throw new BusinessRuleException("Select a transaction first.");
         var sale = _sales.GetSale(id);
         if (sale.Status == "Voided") throw new BusinessRuleException("That sale is already voided.");
-        using var a = new AuthorizationForm("Voiding or refunding a finalized sale needs an administrator signature.", Roles.Administrator);
-        if (a.ShowDialog(this) != DialogResult.OK) return;
         var reason = PromptForm.Ask(this, "Void reason", "Reason (e.g. Customer Return, Cashier Error):");
         if (string.IsNullOrWhiteSpace(reason)) return;
         if (!Ui.Confirm($"Void {sale.InvoiceNo} ({Ui.Money(sale.TotalAmount)}) and return its items to stock?")) return;
-        _sales.VoidSale(id, a.Approver, reason);
+        _sales.VoidSale(id, Session.Current, reason);
         Ui.Info("The sale was voided and the stock was returned.");
         Reload();
     });

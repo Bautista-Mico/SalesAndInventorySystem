@@ -80,14 +80,7 @@ public partial class StockPage : BasePage
     private void Post() => Ui.Guard(() =>
     {
         if (_batch.Count == 0) throw new BusinessRuleException("The inventory update has no SKU entries.");
-        int? approver = null;
-        if (_ctl.NeedsApproval(_batch))
-        {
-            using var a = new AuthorizationForm($"A write-off above {Ui.Money(StockController.WriteOffApprovalLimit)} needs a manager or administrator.", Roles.StoreManager, Roles.Administrator);
-            if (a.ShowDialog(this) != DialogResult.OK) return;
-            approver = a.Approver.UserId;
-        }
-        _ctl.Post(_batch.ToList(), approver);
+        _ctl.Post(_batch.ToList(), Session.Current.UserId);
         Ui.Info($"{_batch.Count} stock line(s) posted to the ledger.");
         _batch.Clear();
     });

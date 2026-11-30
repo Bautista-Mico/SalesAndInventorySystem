@@ -61,11 +61,6 @@ public partial class ReportsPage : BasePage
     private void btnGenerate_Click(object sender, EventArgs e) => Ui.Guard(() =>
     {
         var def = cmbReport.SelectedItem as ReportDef ?? throw new BusinessRuleException("Choose a report type.");
-        if (def.NeedsAdminCredential)
-        {
-            using var a = new AuthorizationForm("This report needs Administrator verification.", Roles.Administrator);
-            if (a.ShowDialog(this) != DialogResult.OK) return;
-        }
         var cashier = cmbCashier.SelectedItem as User;
         int? cashierId = def.UsesCashier && cashier != null && cashier.UserId > 0 ? cashier.UserId : null;
         _result = _ctl.Run(def, dtpFrom.Value, dtpTo.Value, cashierId);

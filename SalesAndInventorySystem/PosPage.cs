@@ -122,9 +122,7 @@ public partial class PosPage : BasePage
         var text = PromptForm.Ask(this, "Manual price override", $"New unit price for \"{l.ProductName}\" (current {Ui.Money(l.UnitPrice)}):");
         if (text == null) return;
         if (!Ui.TryMoney(text, out var price)) throw new BusinessRuleException("Enter a valid price.");
-        using var a = new AuthorizationForm("A manual price override needs a supervisor or administrator.", Roles.StoreManager, Roles.Administrator);
-        if (a.ShowDialog(this) != DialogResult.OK) return;
-        _sales.SetOverride(l, price, a.Approver); UpdateTotals();
+        _sales.SetOverride(l, price, Session.Current); UpdateTotals();
     });
 
     private void ApplyCustomer()
