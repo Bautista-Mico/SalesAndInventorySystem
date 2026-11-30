@@ -1,7 +1,4 @@
-﻿using SalesInventory.BusinessLogic.Repository;
-using SalesInventory.Model;
-using System.Data;
-using System.Text;
+﻿using System.Text;
 
 namespace SalesInventory.BusinessLogic.Controller;
 
@@ -25,19 +22,13 @@ public class ReportResult
 
 public class ReportController
 {
+    /// <summary>Only two reports are offered: Sales Revenue and Stock on Hand (from the Inventory products).</summary>
     public List<ReportDef> Available()
     {
         var all = new List<ReportDef>
         {
             new() { Name = "Sales Revenue", Proc = "spReportDailySales", LabelCol = "SaleDate", ValueCol = "NetSales", UsesCashier = true },
-            new() { Name = "Payment Mode Ratio", Proc = "spReportPaymentModes", LabelCol = "PaymentMode", ValueCol = "Amount", UsesCashier = true },
-            new() { Name = "Cash Drawer Reconciliation", Proc = "spReportCashDrawer", LabelCol = "Cashier", ValueCol = "ExpectedCash", UsesCashier = true },
-            new() { Name = "Stock Variance", Proc = "spReportStockVariance", LabelCol = "SKU", ValueCol = "ValueImpact" },
-            new() { Name = "Top Selling Products", Proc = "spReportTopProducts", LabelCol = "ProductName", ValueCol = "Revenue", UsesCashier = true },
-            new() { Name = "Inventory Valuation", Proc = "spReportInventoryValuation", LabelCol = "Category", ValueCol = "InventoryValue" },
-            new() { Name = "Tax Compliance", Proc = "spReportTax", LabelCol = "SaleDate", ValueCol = "VatAmount", NeedsAdminCredential = true },
-            new() { Name = "Void Volumes by Cashier", Proc = "spReportVoids", LabelCol = "Cashier", ValueCol = "VoidedAmount", AdminOnly = true, NeedsAdminCredential = true },
-            new() { Name = "Gateway Token Cross-check", Proc = "spReportPayments", LabelCol = "InvoiceNo", ValueCol = "Amount", AdminOnly = true, NeedsAdminCredential = true },
+            new() { Name = "Stock on Hand", Proc = "spReportInventoryValuation", LabelCol = "Category", ValueCol = "UnitsOnHand" },
         };
         return all.Where(r => !r.AdminOnly || Session.InRole(Roles.Administrator)).ToList();
     }
@@ -47,7 +38,7 @@ public class ReportController
         if (!Permissions.CanViewReports) throw new BusinessRuleException("You do not have permission to view reports.");
         if (from.Date > to.Date) throw new BusinessRuleException("The Start Date cannot be after the End Date.");
         var table = ReportRepository.Run(def.Proc, from, to, cashierId);
-        if (table.Rows.Count == 0) throw new BusinessRuleException("No matching ledger records were found for the selected filters.");
+        if (table.Rows.Count == 0) throw new BusinessRuleException("No matching records were found for the selected filters.");
         return new ReportResult { Def = def, Table = table };
     }
 

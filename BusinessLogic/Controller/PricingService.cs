@@ -8,7 +8,7 @@ namespace SalesInventory.BusinessLogic.Controller;
 /// </summary>
 public static class PricingService
 {
-    public const decimal VatRate = 0.12m;
+    public const decimal VatRate = 0m;
 
     public static readonly Dictionary<string, decimal> DiscountCodes = new(StringComparer.OrdinalIgnoreCase)
     {

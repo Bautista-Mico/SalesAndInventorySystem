@@ -1,84 +1,60 @@
+using System.Drawing;
+using System.Windows.Forms;
+
 namespace SalesInventory.UI
 {
     partial class PosPage
     {
-        /// <summary>Required designer variable.</summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>Clean up any resources being used.</summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing && (components != null)) components.Dispose();
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        #region Component Designer generated code
 
-        /// <summary>Required method for Designer support - do not modify the contents of this method with the code editor.</summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             tlpRoot = new TableLayoutPanel();
             tlpLeft = new TableLayoutPanel();
+            splitMain = new SplitContainer();
+            dgvProducts = new DataGridView();
             dgvCart = new DataGridView();
-            colCartSKU = new DataGridViewTextBoxColumn();
-            colCartItem = new DataGridViewTextBoxColumn();
-            colCartQty = new DataGridViewTextBoxColumn();
-            colCartUnitPrice = new DataGridViewTextBoxColumn();
-            colCartDiscount = new DataGridViewTextBoxColumn();
-            colCartTotal = new DataGridViewTextBoxColumn();
-            pnlAdd = new Panel();
-            flpAdd = new FlowLayoutPanel();
+            flpActions = new FlowLayoutPanel();
             txtSearch = new TextBox();
             btnAdd = new Button();
             btnRemoveLine = new Button();
             btnOverride = new Button();
             btnClear = new Button();
             pnlRight = new Panel();
-            flpStack = new FlowLayoutPanel();
             lblCustomer = new Label();
             cmbCustomerType = new ComboBox();
             txtCustomerRef = new TextBox();
             txtDiscountCode = new TextBox();
             btnApply = new Button();
-            pnlSpacer1 = new Panel();
-            pnlSubtotal = new Panel();
             lblSubtotalCaption = new Label();
             lblSubtotal = new Label();
-            pnlDiscount = new Panel();
             lblDiscountCaption = new Label();
             lblDiscount = new Label();
-            pnlVat = new Panel();
             lblVatCaption = new Label();
             lblVat = new Label();
-            lblTotalDue = new Label();
+            lblTotalCaption = new Label();
             lblTotal = new Label();
-            pnlSpacer2 = new Panel();
-            flpHoldRecall = new FlowLayoutPanel();
             btnHold = new Button();
             btnRecall = new Button();
             btnPay = new Button();
             tlpRoot.SuspendLayout();
             tlpLeft.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)splitMain).BeginInit();
+            splitMain.Panel1.SuspendLayout();
+            splitMain.Panel2.SuspendLayout();
+            splitMain.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvProducts).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvCart).BeginInit();
-            pnlAdd.SuspendLayout();
-            flpAdd.SuspendLayout();
+            flpActions.SuspendLayout();
             pnlRight.SuspendLayout();
-            flpStack.SuspendLayout();
-            pnlSubtotal.SuspendLayout();
-            pnlDiscount.SuspendLayout();
-            pnlVat.SuspendLayout();
-            flpHoldRecall.SuspendLayout();
             SuspendLayout();
             // 
             // tlpRoot
@@ -92,282 +68,170 @@ namespace SalesInventory.UI
             tlpRoot.Location = new Point(20, 20);
             tlpRoot.Name = "tlpRoot";
             tlpRoot.RowCount = 1;
-            tlpRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tlpRoot.Size = new Size(817, 325);
+            tlpRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tlpRoot.Size = new Size(1198, 290);
             tlpRoot.TabIndex = 0;
             // 
             // tlpLeft
             // 
-            tlpLeft.BackColor = Color.Transparent;
             tlpLeft.ColumnCount = 1;
             tlpLeft.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tlpLeft.Controls.Add(dgvCart, 0, 0);
-            tlpLeft.Controls.Add(pnlAdd, 0, 1);
+            tlpLeft.Controls.Add(splitMain, 0, 0);
+            tlpLeft.Controls.Add(flpActions, 0, 1);
             tlpLeft.Dock = DockStyle.Fill;
             tlpLeft.Location = new Point(3, 3);
             tlpLeft.Name = "tlpLeft";
             tlpLeft.RowCount = 2;
             tlpLeft.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpLeft.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
-            tlpLeft.Size = new Size(451, 319);
+            tlpLeft.RowStyles.Add(new RowStyle(SizeType.Absolute, 112F));
+            tlpLeft.Size = new Size(832, 284);
             tlpLeft.TabIndex = 0;
+            // 
+            // splitMain
+            // 
+            splitMain.Dock = DockStyle.Fill;
+            splitMain.Location = new Point(3, 3);
+            splitMain.Name = "splitMain";
+            // 
+            // splitMain.Panel1
+            // 
+            splitMain.Panel1.Controls.Add(dgvProducts);
+            // 
+            // splitMain.Panel2
+            // 
+            splitMain.Panel2.Controls.Add(dgvCart);
+            splitMain.Size = new Size(826, 166);
+            splitMain.SplitterDistance = 273;
+            splitMain.TabIndex = 0;
+            // 
+            // dgvProducts
+            // 
+            dgvProducts.AllowUserToAddRows = false;
+            dgvProducts.AllowUserToDeleteRows = false;
+            dgvProducts.AllowUserToResizeRows = false;
+            dgvProducts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvProducts.BackgroundColor = Color.White;
+            dgvProducts.Dock = DockStyle.Fill;
+            dgvProducts.Font = new Font("Segoe UI", 10F);
+            dgvProducts.Location = new Point(0, 0);
+            dgvProducts.MultiSelect = false;
+            dgvProducts.Name = "dgvProducts";
+            dgvProducts.ReadOnly = true;
+            dgvProducts.RowHeadersVisible = false;
+            dgvProducts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvProducts.Size = new Size(273, 166);
+            dgvProducts.TabIndex = 1;
             // 
             // dgvCart
             // 
             dgvCart.AllowUserToAddRows = false;
             dgvCart.AllowUserToDeleteRows = false;
             dgvCart.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
-            dgvCart.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvCart.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCart.BackgroundColor = Color.White;
-            dgvCart.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(203, 213, 225);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.FromArgb(30, 41, 59);
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(203, 213, 225);
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvCart.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            dgvCart.ColumnHeadersHeight = 38;
-            dgvCart.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvCart.Columns.AddRange(new DataGridViewColumn[] { colCartSKU, colCartItem, colCartQty, colCartUnitPrice, colCartDiscount, colCartTotal });
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle7.BackColor = SystemColors.Window;
-            dataGridViewCellStyle7.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle7.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle7.SelectionBackColor = Color.FromArgb(191, 219, 254);
-            dataGridViewCellStyle7.SelectionForeColor = Color.FromArgb(30, 41, 59);
-            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
-            dgvCart.DefaultCellStyle = dataGridViewCellStyle7;
             dgvCart.Dock = DockStyle.Fill;
-            dgvCart.EnableHeadersVisualStyles = false;
             dgvCart.Font = new Font("Segoe UI", 10F);
-            dgvCart.GridColor = Color.FromArgb(226, 232, 240);
-            dgvCart.Location = new Point(3, 3);
+            dgvCart.Location = new Point(0, 0);
             dgvCart.MultiSelect = false;
             dgvCart.Name = "dgvCart";
             dgvCart.RowHeadersVisible = false;
-            dgvCart.RowTemplate.Height = 32;
             dgvCart.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCart.Size = new Size(445, 237);
-            dgvCart.TabIndex = 0;
+            dgvCart.Size = new Size(549, 166);
+            dgvCart.TabIndex = 2;
             // 
-            // colCartSKU
+            // flpActions
             // 
-            colCartSKU.DataPropertyName = "SKU";
-            colCartSKU.FillWeight = 90F;
-            colCartSKU.HeaderText = "SKU";
-            colCartSKU.Name = "colCartSKU";
-            colCartSKU.ReadOnly = true;
-            colCartSKU.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colCartItem
-            // 
-            colCartItem.DataPropertyName = "ProductName";
-            colCartItem.FillWeight = 240F;
-            colCartItem.HeaderText = "Item";
-            colCartItem.Name = "colCartItem";
-            colCartItem.ReadOnly = true;
-            colCartItem.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colCartQty
-            // 
-            colCartQty.DataPropertyName = "Quantity";
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colCartQty.DefaultCellStyle = dataGridViewCellStyle3;
-            colCartQty.FillWeight = 60F;
-            colCartQty.HeaderText = "Qty";
-            colCartQty.Name = "colCartQty";
-            colCartQty.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colCartUnitPrice
-            // 
-            colCartUnitPrice.DataPropertyName = "UnitPrice";
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle4.Format = "N2";
-            colCartUnitPrice.DefaultCellStyle = dataGridViewCellStyle4;
-            colCartUnitPrice.FillWeight = 90F;
-            colCartUnitPrice.HeaderText = "Unit price";
-            colCartUnitPrice.Name = "colCartUnitPrice";
-            colCartUnitPrice.ReadOnly = true;
-            colCartUnitPrice.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colCartDiscount
-            // 
-            colCartDiscount.DataPropertyName = "Discount";
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle5.Format = "N2";
-            colCartDiscount.DefaultCellStyle = dataGridViewCellStyle5;
-            colCartDiscount.FillWeight = 80F;
-            colCartDiscount.HeaderText = "Discount";
-            colCartDiscount.Name = "colCartDiscount";
-            colCartDiscount.ReadOnly = true;
-            colCartDiscount.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colCartTotal
-            // 
-            colCartTotal.DataPropertyName = "LineTotal";
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle6.Format = "N2";
-            colCartTotal.DefaultCellStyle = dataGridViewCellStyle6;
-            colCartTotal.HeaderText = "Total";
-            colCartTotal.Name = "colCartTotal";
-            colCartTotal.ReadOnly = true;
-            colCartTotal.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // pnlAdd
-            // 
-            pnlAdd.BackColor = Color.White;
-            pnlAdd.BorderStyle = BorderStyle.FixedSingle;
-            pnlAdd.Controls.Add(flpAdd);
-            pnlAdd.Dock = DockStyle.Fill;
-            pnlAdd.Location = new Point(3, 246);
-            pnlAdd.Name = "pnlAdd";
-            pnlAdd.Padding = new Padding(12);
-            pnlAdd.Size = new Size(445, 70);
-            pnlAdd.TabIndex = 1;
-            // 
-            // flpAdd
-            // 
-            flpAdd.BackColor = Color.Transparent;
-            flpAdd.Controls.Add(txtSearch);
-            flpAdd.Controls.Add(btnAdd);
-            flpAdd.Controls.Add(btnRemoveLine);
-            flpAdd.Controls.Add(btnOverride);
-            flpAdd.Controls.Add(btnClear);
-            flpAdd.Dock = DockStyle.Fill;
-            flpAdd.Location = new Point(12, 12);
-            flpAdd.Name = "flpAdd";
-            flpAdd.Padding = new Padding(0, 2, 0, 2);
-            flpAdd.Size = new Size(419, 44);
-            flpAdd.TabIndex = 0;
-            flpAdd.WrapContents = false;
+            flpActions.BackColor = Color.White;
+            flpActions.BorderStyle = BorderStyle.FixedSingle;
+            flpActions.Controls.Add(txtSearch);
+            flpActions.Controls.Add(btnAdd);
+            flpActions.Controls.Add(btnRemoveLine);
+            flpActions.Controls.Add(btnOverride);
+            flpActions.Controls.Add(btnClear);
+            flpActions.Dock = DockStyle.Fill;
+            flpActions.Location = new Point(3, 175);
+            flpActions.Name = "flpActions";
+            flpActions.Padding = new Padding(10, 10, 10, 0);
+            flpActions.Size = new Size(826, 106);
+            flpActions.TabIndex = 1;
             // 
             // txtSearch
             // 
-            txtSearch.BorderStyle = BorderStyle.FixedSingle;
             txtSearch.Font = new Font("Segoe UI", 10F);
-            txtSearch.Location = new Point(0, 8);
+            txtSearch.Location = new Point(10, 16);
             txtSearch.Margin = new Padding(0, 6, 10, 6);
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "Scan barcode or type SKU / item name, then press Enter";
-            txtSearch.Size = new Size(430, 25);
+            txtSearch.Size = new Size(500, 25);
             txtSearch.TabIndex = 0;
             // 
             // btnAdd
             // 
-            btnAdd.BackColor = Color.FromArgb(71, 85, 105);
-            btnAdd.Cursor = Cursors.Hand;
-            btnAdd.FlatAppearance.BorderSize = 0;
-            btnAdd.FlatStyle = FlatStyle.Flat;
-            btnAdd.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnAdd.ForeColor = Color.White;
-            btnAdd.Location = new Point(440, 6);
-            btnAdd.Margin = new Padding(0, 4, 10, 4);
+            btnAdd.Location = new Point(523, 13);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(80, 40);
+            btnAdd.Size = new Size(75, 23);
             btnAdd.TabIndex = 1;
-            btnAdd.Text = "Add";
-            btnAdd.UseVisualStyleBackColor = false;
+            btnAdd.Text = "ADD";
             btnAdd.Click += btnAdd_Click;
             // 
             // btnRemoveLine
             // 
-            btnRemoveLine.BackColor = Color.FromArgb(226, 232, 240);
-            btnRemoveLine.Cursor = Cursors.Hand;
-            btnRemoveLine.FlatAppearance.BorderSize = 0;
-            btnRemoveLine.FlatStyle = FlatStyle.Flat;
-            btnRemoveLine.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnRemoveLine.ForeColor = Color.FromArgb(30, 41, 59);
-            btnRemoveLine.Location = new Point(530, 6);
-            btnRemoveLine.Margin = new Padding(0, 4, 10, 4);
+            btnRemoveLine.Location = new Point(604, 13);
             btnRemoveLine.Name = "btnRemoveLine";
-            btnRemoveLine.Size = new Size(120, 40);
+            btnRemoveLine.Size = new Size(75, 23);
             btnRemoveLine.TabIndex = 2;
-            btnRemoveLine.Text = "Remove line";
-            btnRemoveLine.UseVisualStyleBackColor = false;
+            btnRemoveLine.Text = "REMOVE";
             btnRemoveLine.Click += btnRemoveLine_Click;
             // 
             // btnOverride
             // 
-            btnOverride.BackColor = Color.FromArgb(226, 232, 240);
-            btnOverride.Cursor = Cursors.Hand;
-            btnOverride.FlatAppearance.BorderSize = 0;
-            btnOverride.FlatStyle = FlatStyle.Flat;
-            btnOverride.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnOverride.ForeColor = Color.FromArgb(30, 41, 59);
-            btnOverride.Location = new Point(660, 6);
-            btnOverride.Margin = new Padding(0, 4, 10, 4);
+            btnOverride.Location = new Point(685, 13);
             btnOverride.Name = "btnOverride";
-            btnOverride.Size = new Size(140, 40);
+            btnOverride.Size = new Size(106, 23);
             btnOverride.TabIndex = 3;
-            btnOverride.Text = "Override price";
-            btnOverride.UseVisualStyleBackColor = false;
+            btnOverride.Text = "OVERRIDE";
             btnOverride.Click += btnOverride_Click;
             // 
             // btnClear
             // 
-            btnClear.BackColor = Color.FromArgb(226, 232, 240);
-            btnClear.Cursor = Cursors.Hand;
-            btnClear.FlatAppearance.BorderSize = 0;
-            btnClear.FlatStyle = FlatStyle.Flat;
-            btnClear.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnClear.ForeColor = Color.FromArgb(30, 41, 59);
-            btnClear.Location = new Point(810, 6);
-            btnClear.Margin = new Padding(0, 4, 10, 4);
+            btnClear.Location = new Point(13, 50);
             btnClear.Name = "btnClear";
-            btnClear.Size = new Size(80, 40);
+            btnClear.Size = new Size(105, 23);
             btnClear.TabIndex = 4;
-            btnClear.Text = "Clear";
-            btnClear.UseVisualStyleBackColor = false;
+            btnClear.Text = "CLEAR";
             btnClear.Click += btnClear_Click;
             // 
             // pnlRight
             // 
             pnlRight.BackColor = Color.White;
             pnlRight.BorderStyle = BorderStyle.FixedSingle;
-            pnlRight.Controls.Add(flpStack);
+            pnlRight.Controls.Add(lblCustomer);
+            pnlRight.Controls.Add(cmbCustomerType);
+            pnlRight.Controls.Add(txtCustomerRef);
+            pnlRight.Controls.Add(txtDiscountCode);
+            pnlRight.Controls.Add(btnApply);
+            pnlRight.Controls.Add(lblSubtotalCaption);
+            pnlRight.Controls.Add(lblSubtotal);
+            pnlRight.Controls.Add(lblDiscountCaption);
+            pnlRight.Controls.Add(lblDiscount);
+            pnlRight.Controls.Add(lblVatCaption);
+            pnlRight.Controls.Add(lblVat);
+            pnlRight.Controls.Add(lblTotalCaption);
+            pnlRight.Controls.Add(lblTotal);
+            pnlRight.Controls.Add(btnHold);
+            pnlRight.Controls.Add(btnRecall);
+            pnlRight.Controls.Add(btnPay);
             pnlRight.Dock = DockStyle.Fill;
-            pnlRight.Location = new Point(460, 3);
+            pnlRight.Location = new Point(841, 3);
             pnlRight.Name = "pnlRight";
-            pnlRight.Padding = new Padding(12);
-            pnlRight.Size = new Size(354, 319);
+            pnlRight.Size = new Size(354, 284);
             pnlRight.TabIndex = 1;
-            // 
-            // flpStack
-            // 
-            flpStack.Controls.Add(lblCustomer);
-            flpStack.Controls.Add(cmbCustomerType);
-            flpStack.Controls.Add(txtCustomerRef);
-            flpStack.Controls.Add(txtDiscountCode);
-            flpStack.Controls.Add(btnApply);
-            flpStack.Controls.Add(pnlSpacer1);
-            flpStack.Controls.Add(pnlSubtotal);
-            flpStack.Controls.Add(pnlDiscount);
-            flpStack.Controls.Add(pnlVat);
-            flpStack.Controls.Add(lblTotalDue);
-            flpStack.Controls.Add(lblTotal);
-            flpStack.Controls.Add(pnlSpacer2);
-            flpStack.Controls.Add(flpHoldRecall);
-            flpStack.Controls.Add(btnPay);
-            flpStack.Dock = DockStyle.Fill;
-            flpStack.FlowDirection = FlowDirection.TopDown;
-            flpStack.Location = new Point(12, 12);
-            flpStack.Name = "flpStack";
-            flpStack.Size = new Size(328, 293);
-            flpStack.TabIndex = 0;
-            flpStack.WrapContents = false;
             // 
             // lblCustomer
             // 
             lblCustomer.AutoSize = true;
-            lblCustomer.BackColor = Color.Transparent;
             lblCustomer.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblCustomer.ForeColor = Color.FromArgb(30, 41, 59);
-            lblCustomer.Location = new Point(0, 8);
-            lblCustomer.Margin = new Padding(0, 8, 8, 0);
+            lblCustomer.Location = new Point(14, 14);
             lblCustomer.Name = "lblCustomer";
             lblCustomer.Size = new Size(73, 19);
             lblCustomer.TabIndex = 0;
@@ -377,313 +241,213 @@ namespace SalesInventory.UI
             // 
             cmbCustomerType.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCustomerType.Font = new Font("Segoe UI", 10F);
-            cmbCustomerType.FormattingEnabled = true;
-            cmbCustomerType.Location = new Point(0, 33);
-            cmbCustomerType.Margin = new Padding(0, 6, 10, 6);
+            cmbCustomerType.Location = new Point(14, 42);
             cmbCustomerType.Name = "cmbCustomerType";
-            cmbCustomerType.Size = new Size(300, 25);
-            cmbCustomerType.TabIndex = 1;
+            cmbCustomerType.Size = new Size(310, 25);
+            cmbCustomerType.TabIndex = 2;
             // 
             // txtCustomerRef
             // 
-            txtCustomerRef.BorderStyle = BorderStyle.FixedSingle;
             txtCustomerRef.Font = new Font("Segoe UI", 10F);
-            txtCustomerRef.Location = new Point(0, 70);
-            txtCustomerRef.Margin = new Padding(0, 6, 10, 6);
+            txtCustomerRef.Location = new Point(14, 78);
             txtCustomerRef.Name = "txtCustomerRef";
-            txtCustomerRef.PlaceholderText = "Student / Staff ID";
-            txtCustomerRef.Size = new Size(300, 25);
-            txtCustomerRef.TabIndex = 2;
+            txtCustomerRef.PlaceholderText = "Customer name or Student / Staff ID";
+            txtCustomerRef.Size = new Size(310, 25);
+            txtCustomerRef.TabIndex = 3;
             // 
             // txtDiscountCode
             // 
-            txtDiscountCode.BorderStyle = BorderStyle.FixedSingle;
             txtDiscountCode.Font = new Font("Segoe UI", 10F);
-            txtDiscountCode.Location = new Point(0, 107);
-            txtDiscountCode.Margin = new Padding(0, 6, 10, 6);
+            txtDiscountCode.Location = new Point(14, 114);
             txtDiscountCode.Name = "txtDiscountCode";
             txtDiscountCode.PlaceholderText = "Discount code (optional)";
-            txtDiscountCode.Size = new Size(300, 25);
-            txtDiscountCode.TabIndex = 3;
+            txtDiscountCode.Size = new Size(310, 25);
+            txtDiscountCode.TabIndex = 4;
             // 
             // btnApply
             // 
-            btnApply.BackColor = Color.FromArgb(226, 232, 240);
-            btnApply.Cursor = Cursors.Hand;
-            btnApply.FlatAppearance.BorderSize = 0;
-            btnApply.FlatStyle = FlatStyle.Flat;
-            btnApply.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnApply.ForeColor = Color.FromArgb(30, 41, 59);
-            btnApply.Location = new Point(0, 142);
-            btnApply.Margin = new Padding(0, 4, 10, 4);
+            btnApply.Location = new Point(14, 150);
             btnApply.Name = "btnApply";
-            btnApply.Size = new Size(300, 40);
-            btnApply.TabIndex = 4;
-            btnApply.Text = "Apply customer / discount";
-            btnApply.UseVisualStyleBackColor = false;
+            btnApply.Size = new Size(75, 23);
+            btnApply.TabIndex = 5;
             btnApply.Click += btnApply_Click;
-            // 
-            // pnlSpacer1
-            // 
-            pnlSpacer1.BackColor = Color.Transparent;
-            pnlSpacer1.Location = new Point(3, 189);
-            pnlSpacer1.Name = "pnlSpacer1";
-            pnlSpacer1.Size = new Size(300, 14);
-            pnlSpacer1.TabIndex = 5;
-            // 
-            // pnlSubtotal
-            // 
-            pnlSubtotal.Controls.Add(lblSubtotalCaption);
-            pnlSubtotal.Controls.Add(lblSubtotal);
-            pnlSubtotal.Location = new Point(3, 209);
-            pnlSubtotal.Name = "pnlSubtotal";
-            pnlSubtotal.Size = new Size(300, 28);
-            pnlSubtotal.TabIndex = 6;
             // 
             // lblSubtotalCaption
             // 
-            lblSubtotalCaption.AutoSize = true;
-            lblSubtotalCaption.BackColor = Color.Transparent;
-            lblSubtotalCaption.Font = new Font("Segoe UI", 10F);
-            lblSubtotalCaption.ForeColor = Color.FromArgb(100, 116, 139);
-            lblSubtotalCaption.Location = new Point(0, 4);
-            lblSubtotalCaption.Margin = new Padding(0, 8, 8, 0);
+            lblSubtotalCaption.Location = new Point(0, 0);
             lblSubtotalCaption.Name = "lblSubtotalCaption";
-            lblSubtotalCaption.Size = new Size(60, 19);
-            lblSubtotalCaption.TabIndex = 0;
-            lblSubtotalCaption.Text = "Subtotal";
+            lblSubtotalCaption.Size = new Size(100, 23);
+            lblSubtotalCaption.TabIndex = 6;
             // 
             // lblSubtotal
             // 
-            lblSubtotal.Dock = DockStyle.Right;
-            lblSubtotal.Font = new Font("Segoe UI", 10F);
-            lblSubtotal.Location = new Point(140, 0);
-            lblSubtotal.Margin = new Padding(0, 0, 0, 2);
+            lblSubtotal.Location = new Point(0, 0);
             lblSubtotal.Name = "lblSubtotal";
-            lblSubtotal.Size = new Size(160, 28);
-            lblSubtotal.TabIndex = 1;
-            // 
-            // pnlDiscount
-            // 
-            pnlDiscount.Controls.Add(lblDiscountCaption);
-            pnlDiscount.Controls.Add(lblDiscount);
-            pnlDiscount.Location = new Point(3, 243);
-            pnlDiscount.Name = "pnlDiscount";
-            pnlDiscount.Size = new Size(300, 28);
-            pnlDiscount.TabIndex = 7;
+            lblSubtotal.Size = new Size(100, 23);
+            lblSubtotal.TabIndex = 7;
             // 
             // lblDiscountCaption
             // 
-            lblDiscountCaption.AutoSize = true;
-            lblDiscountCaption.BackColor = Color.Transparent;
-            lblDiscountCaption.Font = new Font("Segoe UI", 10F);
-            lblDiscountCaption.ForeColor = Color.FromArgb(100, 116, 139);
-            lblDiscountCaption.Location = new Point(0, 4);
-            lblDiscountCaption.Margin = new Padding(0, 8, 8, 0);
+            lblDiscountCaption.Location = new Point(0, 0);
             lblDiscountCaption.Name = "lblDiscountCaption";
-            lblDiscountCaption.Size = new Size(63, 19);
-            lblDiscountCaption.TabIndex = 0;
-            lblDiscountCaption.Text = "Discount";
+            lblDiscountCaption.Size = new Size(100, 23);
+            lblDiscountCaption.TabIndex = 8;
             // 
             // lblDiscount
             // 
-            lblDiscount.Dock = DockStyle.Right;
-            lblDiscount.Font = new Font("Segoe UI", 10F);
-            lblDiscount.Location = new Point(140, 0);
-            lblDiscount.Margin = new Padding(0, 0, 0, 2);
+            lblDiscount.Location = new Point(0, 0);
             lblDiscount.Name = "lblDiscount";
-            lblDiscount.Size = new Size(160, 28);
-            lblDiscount.TabIndex = 1;
-            // 
-            // pnlVat
-            // 
-            pnlVat.Controls.Add(lblVatCaption);
-            pnlVat.Controls.Add(lblVat);
-            pnlVat.Location = new Point(3, 277);
-            pnlVat.Name = "pnlVat";
-            pnlVat.Size = new Size(300, 28);
-            pnlVat.TabIndex = 8;
+            lblDiscount.Size = new Size(100, 23);
+            lblDiscount.TabIndex = 9;
             // 
             // lblVatCaption
             // 
-            lblVatCaption.AutoSize = true;
-            lblVatCaption.BackColor = Color.Transparent;
-            lblVatCaption.Font = new Font("Segoe UI", 10F);
-            lblVatCaption.ForeColor = Color.FromArgb(100, 116, 139);
-            lblVatCaption.Location = new Point(0, 4);
-            lblVatCaption.Margin = new Padding(0, 8, 8, 0);
+            lblVatCaption.Location = new Point(0, 0);
             lblVatCaption.Name = "lblVatCaption";
-            lblVatCaption.Size = new Size(87, 19);
-            lblVatCaption.TabIndex = 0;
-            lblVatCaption.Text = "VAT included";
+            lblVatCaption.Size = new Size(100, 23);
+            lblVatCaption.TabIndex = 10;
             // 
             // lblVat
             // 
-            lblVat.Dock = DockStyle.Right;
-            lblVat.Font = new Font("Segoe UI", 10F);
-            lblVat.Location = new Point(140, 0);
-            lblVat.Margin = new Padding(0, 0, 0, 2);
+            lblVat.Location = new Point(0, 0);
             lblVat.Name = "lblVat";
-            lblVat.Size = new Size(160, 28);
-            lblVat.TabIndex = 1;
+            lblVat.Size = new Size(100, 23);
+            lblVat.TabIndex = 11;
             // 
-            // lblTotalDue
+            // lblTotalCaption
             // 
-            lblTotalDue.AutoSize = true;
-            lblTotalDue.BackColor = Color.Transparent;
-            lblTotalDue.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblTotalDue.ForeColor = Color.FromArgb(100, 116, 139);
-            lblTotalDue.Location = new Point(0, 316);
-            lblTotalDue.Margin = new Padding(0, 8, 8, 0);
-            lblTotalDue.Name = "lblTotalDue";
-            lblTotalDue.Size = new Size(81, 19);
-            lblTotalDue.TabIndex = 9;
-            lblTotalDue.Text = "TOTAL DUE";
+            lblTotalCaption.AutoSize = true;
+            lblTotalCaption.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblTotalCaption.ForeColor = Color.FromArgb(100, 116, 139);
+            lblTotalCaption.Location = new Point(14, 304);
+            lblTotalCaption.Name = "lblTotalCaption";
+            lblTotalCaption.Size = new Size(81, 19);
+            lblTotalCaption.TabIndex = 12;
+            lblTotalCaption.Text = "TOTAL DUE";
             // 
             // lblTotal
             // 
             lblTotal.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            lblTotal.Location = new Point(3, 335);
+            lblTotal.Location = new Point(14, 328);
             lblTotal.Name = "lblTotal";
-            lblTotal.Size = new Size(300, 54);
-            lblTotal.TabIndex = 10;
-            // 
-            // pnlSpacer2
-            // 
-            pnlSpacer2.BackColor = Color.Transparent;
-            pnlSpacer2.Location = new Point(3, 392);
-            pnlSpacer2.Name = "pnlSpacer2";
-            pnlSpacer2.Size = new Size(300, 8);
-            pnlSpacer2.TabIndex = 11;
-            // 
-            // flpHoldRecall
-            // 
-            flpHoldRecall.BackColor = Color.Transparent;
-            flpHoldRecall.Controls.Add(btnHold);
-            flpHoldRecall.Controls.Add(btnRecall);
-            flpHoldRecall.Location = new Point(3, 406);
-            flpHoldRecall.Name = "flpHoldRecall";
-            flpHoldRecall.Padding = new Padding(0, 2, 0, 2);
-            flpHoldRecall.Size = new Size(300, 48);
-            flpHoldRecall.TabIndex = 12;
-            flpHoldRecall.WrapContents = false;
+            lblTotal.Size = new Size(310, 60);
+            lblTotal.TabIndex = 13;
+            lblTotal.Text = "₱0.00";
+            lblTotal.TextAlign = ContentAlignment.MiddleRight;
             // 
             // btnHold
             // 
-            btnHold.BackColor = Color.FromArgb(226, 232, 240);
-            btnHold.Cursor = Cursors.Hand;
-            btnHold.FlatAppearance.BorderSize = 0;
-            btnHold.FlatStyle = FlatStyle.Flat;
-            btnHold.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnHold.ForeColor = Color.FromArgb(30, 41, 59);
-            btnHold.Location = new Point(0, 6);
-            btnHold.Margin = new Padding(0, 4, 10, 4);
+            btnHold.Location = new Point(14, 408);
             btnHold.Name = "btnHold";
-            btnHold.Size = new Size(144, 40);
-            btnHold.TabIndex = 0;
-            btnHold.Text = "Hold";
-            btnHold.UseVisualStyleBackColor = false;
+            btnHold.Size = new Size(75, 23);
+            btnHold.TabIndex = 6;
+            btnHold.Text = "HOLD";
             btnHold.Click += btnHold_Click;
             // 
             // btnRecall
             // 
-            btnRecall.BackColor = Color.FromArgb(226, 232, 240);
-            btnRecall.Cursor = Cursors.Hand;
-            btnRecall.FlatAppearance.BorderSize = 0;
-            btnRecall.FlatStyle = FlatStyle.Flat;
-            btnRecall.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnRecall.ForeColor = Color.FromArgb(30, 41, 59);
-            btnRecall.Location = new Point(154, 6);
-            btnRecall.Margin = new Padding(0, 4, 10, 4);
+            btnRecall.Location = new Point(174, 408);
             btnRecall.Name = "btnRecall";
-            btnRecall.Size = new Size(144, 40);
-            btnRecall.TabIndex = 1;
-            btnRecall.Text = "Recall";
-            btnRecall.UseVisualStyleBackColor = false;
+            btnRecall.Size = new Size(75, 23);
+            btnRecall.TabIndex = 7;
+            btnRecall.Text = "RECALL";
             btnRecall.Click += btnRecall_Click;
             // 
             // btnPay
             // 
-            btnPay.BackColor = Color.FromArgb(17, 24, 39);
-            btnPay.Cursor = Cursors.Hand;
-            btnPay.FlatAppearance.BorderSize = 0;
-            btnPay.FlatStyle = FlatStyle.Flat;
-            btnPay.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            btnPay.ForeColor = Color.White;
-            btnPay.Location = new Point(0, 461);
-            btnPay.Margin = new Padding(0, 4, 10, 4);
+            btnPay.Location = new Point(14, 460);
             btnPay.Name = "btnPay";
-            btnPay.Size = new Size(300, 64);
-            btnPay.TabIndex = 13;
+            btnPay.Size = new Size(75, 23);
+            btnPay.TabIndex = 8;
             btnPay.Text = "PAY";
-            btnPay.UseVisualStyleBackColor = false;
             btnPay.Click += btnPay_Click;
             // 
             // PosPage
             // 
+            AutoScaleDimensions = new SizeF(7F, 17F);
+            AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(tlpRoot);
             Name = "PosPage";
-            Size = new Size(857, 365);
+            Size = new Size(1238, 330);
             tlpRoot.ResumeLayout(false);
             tlpLeft.ResumeLayout(false);
+            splitMain.Panel1.ResumeLayout(false);
+            splitMain.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)splitMain).EndInit();
+            splitMain.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvProducts).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvCart).EndInit();
-            pnlAdd.ResumeLayout(false);
-            flpAdd.ResumeLayout(false);
-            flpAdd.PerformLayout();
+            flpActions.ResumeLayout(false);
+            flpActions.PerformLayout();
             pnlRight.ResumeLayout(false);
-            flpStack.ResumeLayout(false);
-            flpStack.PerformLayout();
-            pnlSubtotal.ResumeLayout(false);
-            pnlSubtotal.PerformLayout();
-            pnlDiscount.ResumeLayout(false);
-            pnlDiscount.PerformLayout();
-            pnlVat.ResumeLayout(false);
-            pnlVat.PerformLayout();
-            flpHoldRecall.ResumeLayout(false);
+            pnlRight.PerformLayout();
             ResumeLayout(false);
+        }
+
+        private static void ConfigureButton(Button b, string name, string text, Color back, Color fore, int w, int h, Font font)
+        {
+            b.Name = name;
+            b.Text = text;
+            b.BackColor = back;
+            b.ForeColor = fore;
+            b.Font = font;
+            b.FlatStyle = FlatStyle.Flat;
+            b.FlatAppearance.BorderSize = 0;
+            b.Cursor = Cursors.Hand;
+            b.UseVisualStyleBackColor = false;
+            b.Size = new Size(w, h);
+            b.Margin = new Padding(0, 4, 10, 4);
+        }
+
+        private static void ConfigureCaption(Label l, string name, string text, int x, int y)
+        {
+            l.AutoSize = true;
+            l.Name = name;
+            l.Text = text;
+            l.Font = new Font("Segoe UI", 10F);
+            l.ForeColor = Color.FromArgb(100, 116, 139);
+            l.Location = new Point(x, y);
+        }
+
+        private static void ConfigureValue(Label l, string name, int x, int y)
+        {
+            l.Name = name;
+            l.Text = "₱0.00";
+            l.Font = new Font("Segoe UI", 10F);
+            l.Location = new Point(x, y);
+            l.Size = new Size(124, 22);
+            l.TextAlign = ContentAlignment.MiddleRight;
         }
 
         #endregion
 
-        private System.Windows.Forms.TableLayoutPanel tlpRoot;
-        private System.Windows.Forms.TableLayoutPanel tlpLeft;
-        private System.Windows.Forms.DataGridView dgvCart;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCartSKU;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCartItem;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCartQty;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCartUnitPrice;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCartDiscount;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCartTotal;
-        private System.Windows.Forms.Panel pnlAdd;
-        private System.Windows.Forms.FlowLayoutPanel flpAdd;
-        private System.Windows.Forms.TextBox txtSearch;
-        private System.Windows.Forms.Button btnAdd;
-        private System.Windows.Forms.Button btnRemoveLine;
-        private System.Windows.Forms.Button btnOverride;
-        private System.Windows.Forms.Button btnClear;
-        private System.Windows.Forms.Panel pnlRight;
-        private System.Windows.Forms.FlowLayoutPanel flpStack;
-        private System.Windows.Forms.Label lblCustomer;
-        private System.Windows.Forms.ComboBox cmbCustomerType;
-        private System.Windows.Forms.TextBox txtCustomerRef;
-        private System.Windows.Forms.TextBox txtDiscountCode;
-        private System.Windows.Forms.Button btnApply;
-        private System.Windows.Forms.Panel pnlSpacer1;
-        private System.Windows.Forms.Panel pnlSubtotal;
-        private System.Windows.Forms.Label lblSubtotalCaption;
-        private System.Windows.Forms.Label lblSubtotal;
-        private System.Windows.Forms.Panel pnlDiscount;
-        private System.Windows.Forms.Label lblDiscountCaption;
-        private System.Windows.Forms.Label lblDiscount;
-        private System.Windows.Forms.Panel pnlVat;
-        private System.Windows.Forms.Label lblVatCaption;
-        private System.Windows.Forms.Label lblVat;
-        private System.Windows.Forms.Label lblTotalDue;
-        private System.Windows.Forms.Label lblTotal;
-        private System.Windows.Forms.Panel pnlSpacer2;
-        private System.Windows.Forms.FlowLayoutPanel flpHoldRecall;
-        private System.Windows.Forms.Button btnHold;
-        private System.Windows.Forms.Button btnRecall;
-        private System.Windows.Forms.Button btnPay;
+        private TableLayoutPanel tlpRoot;
+        private TableLayoutPanel tlpLeft;
+        private SplitContainer splitMain;
+        private DataGridView dgvProducts;
+        private DataGridView dgvCart;
+        private FlowLayoutPanel flpActions;
+        private TextBox txtSearch;
+        private Button btnAdd;
+        private Button btnRemoveLine;
+        private Button btnOverride;
+        private Button btnClear;
+        private Panel pnlRight;
+        private Label lblCustomer;
+        private ComboBox cmbCustomerType;
+        private TextBox txtCustomerRef;
+        private TextBox txtDiscountCode;
+        private Button btnApply;
+        private Label lblSubtotalCaption;
+        private Label lblSubtotal;
+        private Label lblDiscountCaption;
+        private Label lblDiscount;
+        private Label lblVatCaption;
+        private Label lblVat;
+        private Label lblTotalCaption;
+        private Label lblTotal;
+        private Button btnHold;
+        private Button btnRecall;
+        private Button btnPay;
     }
 }

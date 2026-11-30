@@ -50,9 +50,6 @@ public partial class TransactionsPage : BasePage
         var pw = PromptForm.Ask(this, "Duplicate receipt", "Enter your password to print a DUPLICATE copy:", "", true);
         if (pw == null) return;
         var sale = _sales.GetSale(id);
-        var tax = _receipts.OriginalTaxInfo(id);
-        var content = _receipts.Build(sale, tax, true);
-        _receipts.LogDuplicate(sale, content, tax, pw);
         using var f = new ReceiptForm(sale, true);
         f.ShowDialog(this);
     });

@@ -5,11 +5,13 @@ using System.Text.RegularExpressions;
 
 namespace SalesInventory.BusinessLogic.Controller;
 
-public class ReceiptController
+ public class ReceiptController
 {
-    public static readonly string[] TaxOptions = { "VAT-In", "VAT-Exempt", "Business TIN" };
+
     public static readonly string[] DigitalFormats = { "Email PDF", "SMS Link" };
     private const int W = 42;
+
+   
 
     public static string ComposeTaxInfo(string option, string tin)
     {
@@ -37,9 +39,10 @@ public class ReceiptController
         sb.AppendLine(new string('-', W));
         sb.AppendLine(LR("Invoice:", s.InvoiceNo));
         sb.AppendLine(LR("Date:", s.SaleDate.ToString("yyyy-MM-dd HH:mm")));
-        sb.AppendLine(LR("Terminal:", Environment.MachineName));
-        sb.AppendLine(LR("Cashier:", $"{s.CashierName} (#{s.CashierId})"));
-        sb.AppendLine(LR("Customer:", (s.CustomerType + " " + s.CustomerRef).Trim()));
+        var customer = s.CustomerType == "Walk-in" && !string.IsNullOrWhiteSpace(s.CustomerRef)
+     ? s.CustomerRef
+     : (s.CustomerType + " " + s.CustomerRef).Trim();
+        sb.AppendLine(LR("Customer:", customer));
         sb.AppendLine(new string('-', W));
         foreach (var i in s.Items)
         {
@@ -51,7 +54,6 @@ public class ReceiptController
         sb.AppendLine(LR("Subtotal", s.Subtotal.ToString("N2")));
         if (s.DiscountAmount > 0) sb.AppendLine(LR($"Discount ({s.DiscountPercent:0.##}%)", "-" + s.DiscountAmount.ToString("N2")));
         sb.AppendLine(LR("TOTAL (PHP)", s.TotalAmount.ToString("N2")));
-        sb.AppendLine(LR("  VAT included", s.VatAmount.ToString("N2")));
         sb.AppendLine(LR("Payment", s.PaymentMode));
         if (s.PaymentMode == "Cash")
         {
@@ -70,7 +72,6 @@ public class ReceiptController
         return sb.ToString();
     }
 
-    public string OriginalTaxInfo(int saleId) => ReceiptRepository.OriginalTaxInfo(saleId) ?? "VAT-In";
 
     public int SaveOriginal(Sale s, string content, string taxInfo) =>
         ReceiptRepository.Save(s.SaleId, s.InvoiceNo, "Physical Thermal Print", null, taxInfo, content, false, "Generated", null, Session.Current.UserId);

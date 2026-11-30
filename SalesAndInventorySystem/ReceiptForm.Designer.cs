@@ -54,7 +54,7 @@
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            tlpMain.Size = new Size(620, 701);
+            tlpMain.Size = new Size(779, 701);
             tlpMain.TabIndex = 0;
             // 
             // pnlTop
@@ -69,7 +69,7 @@
             pnlTop.Dock = DockStyle.Fill;
             pnlTop.Location = new Point(19, 19);
             pnlTop.Name = "pnlTop";
-            pnlTop.Size = new Size(582, 70);
+            pnlTop.Size = new Size(741, 70);
             pnlTop.TabIndex = 0;
             // 
             // lblInvoice
@@ -95,9 +95,7 @@
             lblMeta.Margin = new Padding(0, 8, 8, 0);
             lblMeta.Name = "lblMeta";
             lblMeta.Size = new Size(60, 19);
-            lblMeta.TabIndex = 1;
-            lblMeta.Text = "Terminal";
-            // 
+            lblMeta.TabIndex = 1;            // 
             // lblTax
             // 
             lblTax.AutoSize = true;
@@ -142,7 +140,7 @@
             pnlPaper.Location = new Point(19, 95);
             pnlPaper.Name = "pnlPaper";
             pnlPaper.Padding = new Padding(14);
-            pnlPaper.Size = new Size(582, 531);
+            pnlPaper.Size = new Size(741, 531);
             pnlPaper.TabIndex = 1;
             // 
             // txtPreview
@@ -156,7 +154,7 @@
             txtPreview.Name = "txtPreview";
             txtPreview.ReadOnly = true;
             txtPreview.ScrollBars = ScrollBars.Vertical;
-            txtPreview.Size = new Size(552, 501);
+            txtPreview.Size = new Size(711, 501);
             txtPreview.TabIndex = 0;
             // 
             // flpButtons
@@ -167,7 +165,7 @@
             flpButtons.Location = new Point(19, 632);
             flpButtons.Name = "flpButtons";
             flpButtons.Padding = new Padding(0, 2, 0, 2);
-            flpButtons.Size = new Size(582, 50);
+            flpButtons.Size = new Size(741, 50);
             flpButtons.TabIndex = 2;
             flpButtons.WrapContents = false;
             // 
@@ -191,7 +189,7 @@
             // ReceiptForm
             // 
             BackColor = Color.FromArgb(248, 250, 252);
-            ClientSize = new Size(620, 701);
+            ClientSize = new Size(779, 701);
             Controls.Add(tlpMain);
             Font = new Font("Segoe UI", 10F);
             MinimumSize = new Size(560, 640);

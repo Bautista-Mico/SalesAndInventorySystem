@@ -27,7 +27,7 @@ public class PaymentController
     /// </summary>
     public GatewayResult Handshake(string mode, decimal amount)
     {
-        if (mode == "Cash") throw new BusinessRuleException("Cash payments do not need a terminal handshake.");
+       
         if (amount <= 0) throw new BusinessRuleException("There is nothing to charge.");
         var prefix = mode == "Card" ? "CARD" : "WALLET";
         return new GatewayResult
