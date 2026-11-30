@@ -59,7 +59,7 @@
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 52F));
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            tlpMain.Size = new Size(810, 523);
+            tlpMain.Size = new Size(837, 523);
             tlpMain.TabIndex = 0;
             // 
             // flpTop
@@ -74,7 +74,7 @@
             flpTop.Location = new Point(3, 3);
             flpTop.Name = "flpTop";
             flpTop.Padding = new Padding(0, 2, 0, 2);
-            flpTop.Size = new Size(804, 46);
+            flpTop.Size = new Size(831, 46);
             flpTop.TabIndex = 0;
             flpTop.WrapContents = false;
             // 
@@ -176,7 +176,7 @@
             dgvProducts.RowHeadersVisible = false;
             dgvProducts.RowTemplate.Height = 32;
             dgvProducts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvProducts.Size = new Size(804, 409);
+            dgvProducts.Size = new Size(831, 409);
             dgvProducts.TabIndex = 1;
             // 
             // flpBottom
@@ -191,7 +191,7 @@
             flpBottom.Location = new Point(3, 470);
             flpBottom.Name = "flpBottom";
             flpBottom.Padding = new Padding(0, 2, 0, 2);
-            flpBottom.Size = new Size(804, 50);
+            flpBottom.Size = new Size(831, 50);
             flpBottom.TabIndex = 2;
             flpBottom.WrapContents = false;
             // 
@@ -284,7 +284,7 @@
             // 
             Controls.Add(tlpMain);
             Name = "ProductsPage";
-            Size = new Size(850, 563);
+            Size = new Size(877, 563);
             tlpMain.ResumeLayout(false);
             flpTop.ResumeLayout(false);
             flpTop.PerformLayout();

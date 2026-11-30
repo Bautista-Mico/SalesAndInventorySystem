@@ -21,124 +21,138 @@
         /// <summary>Required method for Designer support - do not modify the contents of this method with the code editor.</summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.components = new System.ComponentModel.Container();
-            this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
-            this.dgvPicker = new System.Windows.Forms.DataGridView();
-            this.flpButtons = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnSelect = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvPicker)).BeginInit();
-            this.tlpMain.SuspendLayout();
-            this.flpButtons.SuspendLayout();
-            this.SuspendLayout();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            tlpMain = new TableLayoutPanel();
+            dgvPicker = new DataGridView();
+            flpButtons = new FlowLayoutPanel();
+            btnSelect = new Button();
+            btnCancel = new Button();
+            tlpMain.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvPicker).BeginInit();
+            flpButtons.SuspendLayout();
+            SuspendLayout();
             // 
             // tlpMain
             // 
-            this.tlpMain.BackColor = System.Drawing.Color.Transparent;
-            this.tlpMain.ColumnCount = 1;
-            this.tlpMain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tlpMain.RowCount = 2;
-            this.tlpMain.Padding = new System.Windows.Forms.Padding(12, 12, 12, 12);
-            this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 56F));
-            this.tlpMain.Controls.Add(this.dgvPicker, 0, 0);
-            this.tlpMain.Controls.Add(this.flpButtons, 0, 1);
+            tlpMain.BackColor = Color.AntiqueWhite;
+            tlpMain.ColumnCount = 1;
+            tlpMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tlpMain.Controls.Add(dgvPicker, 0, 0);
+            tlpMain.Controls.Add(flpButtons, 0, 1);
+            tlpMain.Dock = DockStyle.Fill;
+            tlpMain.Location = new Point(0, 0);
+            tlpMain.Name = "tlpMain";
+            tlpMain.Padding = new Padding(12);
+            tlpMain.RowCount = 2;
+            tlpMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
+            tlpMain.Size = new Size(820, 480);
+            tlpMain.TabIndex = 0;
             // 
             // dgvPicker
             // 
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
-            this.dgvPicker.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(203, 213, 225);
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(203, 213, 225);
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvPicker.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(191, 219, 254);
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvPicker.DefaultCellStyle = dataGridViewCellStyle3;
-            this.dgvPicker.AllowUserToAddRows = false;
-            this.dgvPicker.AllowUserToDeleteRows = false;
-            this.dgvPicker.AllowUserToResizeRows = false;
-            this.dgvPicker.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvPicker.BackgroundColor = System.Drawing.Color.White;
-            this.dgvPicker.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.dgvPicker.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
-            this.dgvPicker.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.dgvPicker.ColumnHeadersHeight = 38;
-            this.dgvPicker.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvPicker.EnableHeadersVisualStyles = false;
-            this.dgvPicker.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.dgvPicker.GridColor = System.Drawing.Color.FromArgb(226, 232, 240);
-            this.dgvPicker.MultiSelect = false;
-            this.dgvPicker.RowHeadersVisible = false;
-            this.dgvPicker.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvPicker.ReadOnly = true;
-            this.dgvPicker.RowTemplate.Height = 32;
+            dgvPicker.AllowUserToAddRows = false;
+            dgvPicker.AllowUserToDeleteRows = false;
+            dgvPicker.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
+            dgvPicker.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dgvPicker.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvPicker.BackgroundColor = Color.White;
+            dgvPicker.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(203, 213, 225);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(203, 213, 225);
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvPicker.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvPicker.ColumnHeadersHeight = 38;
+            dgvPicker.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(191, 219, 254);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvPicker.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvPicker.Dock = DockStyle.Fill;
+            dgvPicker.EnableHeadersVisualStyles = false;
+            dgvPicker.Font = new Font("Segoe UI", 10F);
+            dgvPicker.GridColor = Color.FromArgb(226, 232, 240);
+            dgvPicker.Location = new Point(15, 15);
+            dgvPicker.MultiSelect = false;
+            dgvPicker.Name = "dgvPicker";
+            dgvPicker.ReadOnly = true;
+            dgvPicker.RowHeadersVisible = false;
+            dgvPicker.RowTemplate.Height = 32;
+            dgvPicker.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvPicker.Size = new Size(790, 394);
+            dgvPicker.TabIndex = 0;
             // 
             // flpButtons
             // 
-            this.flpButtons.BackColor = System.Drawing.Color.Transparent;
-            this.flpButtons.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.flpButtons.Padding = new System.Windows.Forms.Padding(0, 2, 0, 2);
-            this.flpButtons.WrapContents = false;
-            this.flpButtons.Controls.Add(this.btnSelect);
-            this.flpButtons.Controls.Add(this.btnCancel);
+            flpButtons.BackColor = Color.Transparent;
+            flpButtons.Controls.Add(btnSelect);
+            flpButtons.Controls.Add(btnCancel);
+            flpButtons.Dock = DockStyle.Fill;
+            flpButtons.Location = new Point(15, 415);
+            flpButtons.Name = "flpButtons";
+            flpButtons.Padding = new Padding(0, 2, 0, 2);
+            flpButtons.Size = new Size(790, 50);
+            flpButtons.TabIndex = 1;
+            flpButtons.WrapContents = false;
             // 
             // btnSelect
             // 
-            this.btnSelect.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnSelect.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSelect.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSelect.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnSelect.ForeColor = System.Drawing.Color.White;
-            this.btnSelect.Margin = new System.Windows.Forms.Padding(0, 4, 10, 4);
-            this.btnSelect.Size = new System.Drawing.Size(120, 40);
-            this.btnSelect.Text = "Select";
-            this.btnSelect.UseVisualStyleBackColor = false;
-            this.btnSelect.FlatAppearance.BorderSize = 0;
-            this.btnSelect.Click += new System.EventHandler(this.btnSelect_Click);
+            btnSelect.BackColor = Color.FromArgb(17, 24, 39);
+            btnSelect.Cursor = Cursors.Hand;
+            btnSelect.FlatAppearance.BorderSize = 0;
+            btnSelect.FlatStyle = FlatStyle.Flat;
+            btnSelect.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnSelect.ForeColor = Color.White;
+            btnSelect.Location = new Point(0, 6);
+            btnSelect.Margin = new Padding(0, 4, 10, 4);
+            btnSelect.Name = "btnSelect";
+            btnSelect.Size = new Size(120, 40);
+            btnSelect.TabIndex = 0;
+            btnSelect.Text = "Select";
+            btnSelect.UseVisualStyleBackColor = false;
+            btnSelect.Click += btnSelect_Click;
             // 
             // btnCancel
             // 
-            this.btnCancel.BackColor = System.Drawing.Color.FromArgb(226, 232, 240);
-            this.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.btnCancel.Margin = new System.Windows.Forms.Padding(0, 4, 10, 4);
-            this.btnCancel.Size = new System.Drawing.Size(120, 40);
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = false;
-            this.btnCancel.FlatAppearance.BorderSize = 0;
-            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
+            btnCancel.BackColor = Color.FromArgb(226, 232, 240);
+            btnCancel.Cursor = Cursors.Hand;
+            btnCancel.FlatAppearance.BorderSize = 0;
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnCancel.ForeColor = Color.FromArgb(30, 41, 59);
+            btnCancel.Location = new Point(130, 6);
+            btnCancel.Margin = new Padding(0, 4, 10, 4);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(120, 40);
+            btnCancel.TabIndex = 1;
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = false;
+            btnCancel.Click += btnCancel_Click;
             // 
             // PickerForm
             // 
-            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
-            this.ClientSize = new System.Drawing.Size(820, 480);
-            this.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Select";
-            this.Controls.Add(this.tlpMain);
-            this.Name = "PickerForm";
-            ((System.ComponentModel.ISupportInitialize)(this.dgvPicker)).EndInit();
-            this.flpButtons.ResumeLayout(false);
-            this.flpButtons.PerformLayout();
-            this.tlpMain.ResumeLayout(false);
-            this.tlpMain.PerformLayout();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            BackColor = Color.FromArgb(248, 250, 252);
+            ClientSize = new Size(820, 480);
+            Controls.Add(tlpMain);
+            Font = new Font("Segoe UI", 10F);
+            Name = "PickerForm";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Select";
+            tlpMain.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvPicker).EndInit();
+            flpButtons.ResumeLayout(false);
+            ResumeLayout(false);
         }
 
         #endregion

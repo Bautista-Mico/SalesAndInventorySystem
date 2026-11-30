@@ -24,9 +24,7 @@
             flpBottom = new FlowLayoutPanel();
             btnCancel = new Button();
             btnSave = new Button();
-            lblReorder = new Label();
             lblBlank = new Label();
-            numReorder = new NumericUpDown();
             numQty = new NumericUpDown();
             lblQty = new Label();
             numPrice = new NumericUpDown();
@@ -51,7 +49,6 @@
             lblSku = new Label();
             tlpFields = new TableLayoutPanel();
             flpBottom.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numReorder).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numQty).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numPrice).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numCost).BeginInit();
@@ -62,6 +59,7 @@
             // 
             // flpBottom
             // 
+            flpBottom.BackColor = Color.AntiqueWhite;
             flpBottom.Controls.Add(btnCancel);
             flpBottom.Controls.Add(btnSave);
             flpBottom.Dock = DockStyle.Bottom;
@@ -106,40 +104,17 @@
             btnSave.UseVisualStyleBackColor = false;
             btnSave.Click += btnSave_Click;
             // 
-            // lblReorder
-            // 
-            lblReorder.AutoSize = true;
-            lblReorder.BackColor = Color.Transparent;
-            lblReorder.Font = new Font("Segoe UI", 10F);
-            lblReorder.ForeColor = Color.FromArgb(71, 85, 105);
-            lblReorder.Location = new Point(20, 381);
-            lblReorder.Margin = new Padding(0, 8, 8, 0);
-            lblReorder.Name = "lblReorder";
-            lblReorder.Size = new Size(103, 19);
-            lblReorder.TabIndex = 26;
-            lblReorder.Text = "Reorder point *";
-            // 
             // lblBlank
             // 
             lblBlank.AutoSize = true;
             lblBlank.BackColor = Color.Transparent;
             lblBlank.Font = new Font("Segoe UI", 10F);
             lblBlank.ForeColor = Color.FromArgb(71, 85, 105);
-            lblBlank.Location = new Point(20, 412);
+            lblBlank.Location = new Point(20, 381);
             lblBlank.Margin = new Padding(0, 8, 8, 0);
             lblBlank.Name = "lblBlank";
             lblBlank.Size = new Size(0, 19);
             lblBlank.TabIndex = 20;
-            // 
-            // numReorder
-            // 
-            numReorder.Location = new Point(155, 376);
-            numReorder.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
-            numReorder.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            numReorder.Name = "numReorder";
-            numReorder.Size = new Size(150, 25);
-            numReorder.TabIndex = 27;
-            numReorder.Value = new decimal(new int[] { 5, 0, 0, 0 });
             // 
             // numQty
             // 
@@ -436,9 +411,7 @@
             tlpFields.Controls.Add(numPrice, 1, 8);
             tlpFields.Controls.Add(lblQty, 0, 11);
             tlpFields.Controls.Add(numQty, 1, 11);
-            tlpFields.Controls.Add(numReorder, 1, 12);
             tlpFields.Controls.Add(lblBlank, 0, 13);
-            tlpFields.Controls.Add(lblReorder, 0, 12);
             tlpFields.Dock = DockStyle.Fill;
             tlpFields.Location = new Point(0, 0);
             tlpFields.Name = "tlpFields";
@@ -464,7 +437,7 @@
             // 
             // ProductEditForm
             // 
-            BackColor = Color.White;
+            BackColor = Color.AntiqueWhite;
             ClientSize = new Size(640, 701);
             Controls.Add(tlpFields);
             Controls.Add(flpBottom);
@@ -476,7 +449,6 @@
             StartPosition = FormStartPosition.CenterParent;
             Text = "Edit product";
             flpBottom.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)numReorder).EndInit();
             ((System.ComponentModel.ISupportInitialize)numQty).EndInit();
             ((System.ComponentModel.ISupportInitialize)numPrice).EndInit();
             ((System.ComponentModel.ISupportInitialize)numCost).EndInit();
@@ -491,9 +463,7 @@
         private System.Windows.Forms.FlowLayoutPanel flpBottom;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnSave;
-        private Label lblReorder;
         private Label lblBlank;
-        private NumericUpDown numReorder;
         private NumericUpDown numQty;
         private Label lblQty;
         private NumericUpDown numPrice;
