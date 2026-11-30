@@ -82,6 +82,7 @@
             // 
             // flpNav
             // 
+            flpNav.BackColor = Color.DarkSlateGray;
             flpNav.Dock = DockStyle.Fill;
             flpNav.FlowDirection = FlowDirection.TopDown;
             flpNav.Location = new Point(0, 66);
@@ -90,6 +91,7 @@
             flpNav.Size = new Size(230, 485);
             flpNav.TabIndex = 0;
             flpNav.WrapContents = false;
+            flpNav.Paint += flpNav_Paint;
             // 
             // pnlFooter
             // 
@@ -122,6 +124,7 @@
             // 
             // lblUser
             // 
+            lblUser.BackColor = SystemColors.WindowFrame;
             lblUser.Dock = DockStyle.Top;
             lblUser.Font = new Font("Segoe UI", 10F);
             lblUser.ForeColor = Color.FromArgb(203, 213, 225);

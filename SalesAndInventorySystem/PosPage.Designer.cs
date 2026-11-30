@@ -68,7 +68,7 @@ namespace SalesInventory.UI
             tlpRoot.Name = "tlpRoot";
             tlpRoot.RowCount = 1;
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpRoot.Size = new Size(558, 523);
+            tlpRoot.Size = new Size(810, 523);
             tlpRoot.TabIndex = 0;
             // 
             // tlpLeft
@@ -83,7 +83,7 @@ namespace SalesInventory.UI
             tlpLeft.RowCount = 2;
             tlpLeft.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpLeft.RowStyles.Add(new RowStyle(SizeType.Absolute, 112F));
-            tlpLeft.Size = new Size(192, 517);
+            tlpLeft.Size = new Size(444, 517);
             tlpLeft.TabIndex = 0;
             // 
             // splitMain
@@ -99,8 +99,8 @@ namespace SalesInventory.UI
             // splitMain.Panel2
             // 
             splitMain.Panel2.Controls.Add(dgvCart);
-            splitMain.Size = new Size(186, 399);
-            splitMain.SplitterDistance = 61;
+            splitMain.Size = new Size(438, 399);
+            splitMain.SplitterDistance = 143;
             splitMain.TabIndex = 0;
             // 
             // dgvProducts
@@ -118,7 +118,7 @@ namespace SalesInventory.UI
             dgvProducts.ReadOnly = true;
             dgvProducts.RowHeadersVisible = false;
             dgvProducts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvProducts.Size = new Size(61, 399);
+            dgvProducts.Size = new Size(143, 399);
             dgvProducts.TabIndex = 1;
             // 
             // dgvCart
@@ -135,7 +135,7 @@ namespace SalesInventory.UI
             dgvCart.Name = "dgvCart";
             dgvCart.RowHeadersVisible = false;
             dgvCart.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCart.Size = new Size(121, 399);
+            dgvCart.Size = new Size(291, 399);
             dgvCart.TabIndex = 2;
             // 
             // flpActions
@@ -150,7 +150,7 @@ namespace SalesInventory.UI
             flpActions.Location = new Point(3, 408);
             flpActions.Name = "flpActions";
             flpActions.Padding = new Padding(10, 10, 10, 0);
-            flpActions.Size = new Size(186, 106);
+            flpActions.Size = new Size(438, 106);
             flpActions.TabIndex = 1;
             // 
             // txtSearch
@@ -159,7 +159,7 @@ namespace SalesInventory.UI
             txtSearch.Location = new Point(10, 16);
             txtSearch.Margin = new Padding(0, 6, 10, 6);
             txtSearch.Name = "txtSearch";
-            txtSearch.PlaceholderText = "Scan barcode or type SKU / item name, then press Enter";
+            txtSearch.PlaceholderText = "Type SKU / item name, then press Enter";
             txtSearch.Size = new Size(500, 25);
             txtSearch.TabIndex = 0;
             // 
@@ -183,7 +183,7 @@ namespace SalesInventory.UI
             // 
             // btnClear
             // 
-            btnClear.Location = new Point(13, 79);
+            btnClear.Location = new Point(175, 50);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(105, 23);
             btnClear.TabIndex = 4;
@@ -211,7 +211,7 @@ namespace SalesInventory.UI
             pnlRight.Controls.Add(btnRecall);
             pnlRight.Controls.Add(btnPay);
             pnlRight.Dock = DockStyle.Fill;
-            pnlRight.Location = new Point(201, 3);
+            pnlRight.Location = new Point(453, 3);
             pnlRight.Name = "pnlRight";
             pnlRight.Size = new Size(354, 517);
             pnlRight.TabIndex = 1;
@@ -240,7 +240,7 @@ namespace SalesInventory.UI
             txtCustomerRef.Font = new Font("Segoe UI", 10F);
             txtCustomerRef.Location = new Point(14, 78);
             txtCustomerRef.Name = "txtCustomerRef";
-            txtCustomerRef.PlaceholderText = "Customer name or Student / Staff ID";
+            txtCustomerRef.PlaceholderText = "Customer Name ";
             txtCustomerRef.Size = new Size(310, 25);
             txtCustomerRef.TabIndex = 3;
             // 
@@ -358,7 +358,7 @@ namespace SalesInventory.UI
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(tlpRoot);
             Name = "PosPage";
-            Size = new Size(598, 563);
+            Size = new Size(850, 563);
             tlpRoot.ResumeLayout(false);
             tlpLeft.ResumeLayout(false);
             splitMain.Panel1.ResumeLayout(false);

@@ -108,4 +108,9 @@ public partial class MainForm : Form, IMessageFilter
             Logout("SessionTimeout", $"You were signed out after {AuthController.SessionTimeoutMinutes} minutes of inactivity.");
         }
     }
+
+    private void flpNav_Paint(object sender, PaintEventArgs e)
+    {
+
+    }
 }

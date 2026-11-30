@@ -24,7 +24,7 @@ public partial class TransactionsPage : BasePage
         txtSearch.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Reload(); } };
         dgvTransactions.CellDoubleClick += (s, e) => { if (e.RowIndex >= 0) ViewReceipt(); };
 
-        btnVoid.Visible = Permissions.CanVoid;
+
         btnReceiptLog.Visible = Permissions.CanViewReports;
     }
 
