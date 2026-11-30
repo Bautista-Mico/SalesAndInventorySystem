@@ -16,10 +16,4 @@
     </Content>
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="StoredProc\" />
-    <Folder Include="View\" />
-    <Folder Include="Table\" />
-  </ItemGroup>
-
 </Project>
