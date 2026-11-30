@@ -1,5 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
-using SalesInventory.Model;
+﻿using SalesInventory.Model;
 using System.Data;
 
 namespace SalesInventory.BusinessLogic.Repository;
@@ -9,6 +8,8 @@ public static class SalesRepository
     public static (int SaleId, string InvoiceNo) Complete(int cashierId, string customerType, string customerRef, decimal discountPercent,
         string paymentMode, string paymentRef, decimal? cashTendered, int? overrideApprovedBy, IEnumerable<CartLine> lines)
     {
+        // SQLite has neither table-valued parameters nor OUTPUT parameters: the cart
+        // travels in as a DataTable and the sale id / invoice number come back as a row.
         var tvp = new DataTable();
         tvp.Columns.Add("ProductId", typeof(int));
         tvp.Columns.Add("Quantity", typeof(int));
@@ -16,16 +17,14 @@ public static class SalesRepository
         foreach (var l in lines)
             tvp.Rows.Add(l.ProductId, l.Quantity, l.OverridePrice.HasValue ? (object)l.OverridePrice.Value : DBNull.Value);
 
-        var items = new SqlParameter("@Items", SqlDbType.Structured) { TypeName = "dbo.SaleItemType", Value = tvp };
-        var saleId = new SqlParameter("@SaleId", SqlDbType.Int) { Direction = ParameterDirection.Output };
-        var invoice = new SqlParameter("@InvoiceNo", SqlDbType.NVarChar, 30) { Direction = ParameterDirection.Output };
-
-        Db.Query("dbo.spSaleComplete",
+        var result = Db.Query("dbo.spSaleComplete",
             Db.P("@CashierId", cashierId), Db.P("@CustomerType", customerType), Db.P("@CustomerRef", customerRef),
             Db.P("@DiscountPercent", discountPercent), Db.P("@PaymentMode", paymentMode), Db.P("@PaymentRef", paymentRef),
             Db.P("@CashTendered", cashTendered), Db.P("@OverrideApprovedBy", overrideApprovedBy),
-            items, saleId, invoice);
-        return ((int)saleId.Value, (string)invoice.Value);
+            Db.P("@Items", tvp));
+
+        var row = result.Rows[0];
+        return (Db.Val<int>(row, "SaleId"), Db.Val<string>(row, "InvoiceNo"));
     }
 
     public static void Void(int saleId, int approvedBy, string reason) =>

@@ -1,17 +1,16 @@
-IF OBJECT_ID('dbo.Receipts', 'U') IS NULL
-CREATE TABLE dbo.Receipts
+-- Generated receipts (originals and printed duplicates).
+CREATE TABLE IF NOT EXISTS Receipts
 (
-    ReceiptId      INT IDENTITY(1,1) PRIMARY KEY,
-    SaleId         INT            NOT NULL REFERENCES dbo.Sales(SaleId),
-    InvoiceNo      NVARCHAR(30)   NOT NULL,
-    OutputFormat   NVARCHAR(30)   NOT NULL,
-    Destination    NVARCHAR(150)  NULL,
-    TaxInfo        NVARCHAR(150)  NULL,
-    Content        NVARCHAR(MAX)  NOT NULL,
-    IsDuplicate    BIT            NOT NULL DEFAULT 0,
-    DeliveryStatus NVARCHAR(40)   NOT NULL DEFAULT 'Generated',
-    Note           NVARCHAR(200)  NULL,
-    CreatedBy      INT            NOT NULL REFERENCES dbo.Users(UserId),
-    CreatedAt      DATETIME2      NOT NULL DEFAULT SYSDATETIME()
+    ReceiptId      INTEGER PRIMARY KEY AUTOINCREMENT,
+    SaleId         INTEGER NOT NULL REFERENCES Sales(SaleId),
+    InvoiceNo      TEXT    NOT NULL,
+    OutputFormat   TEXT    NOT NULL,
+    Destination    TEXT    NULL,
+    TaxInfo        TEXT    NULL,
+    Content        TEXT    NOT NULL,
+    IsDuplicate    INTEGER NOT NULL DEFAULT 0 CONSTRAINT ck_Receipts_IsDuplicate CHECK (IsDuplicate IN (0,1)),
+    DeliveryStatus TEXT    NOT NULL DEFAULT 'Generated',
+    Note           TEXT    NULL,
+    CreatedBy      INTEGER NOT NULL REFERENCES Users(UserId),
+    CreatedAt      TEXT    NOT NULL DEFAULT (datetime('now','localtime'))
 );
-GO

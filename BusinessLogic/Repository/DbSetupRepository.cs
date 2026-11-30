@@ -1,64 +1,63 @@
-﻿
-using Microsoft.Data.SqlClient;
+﻿using Microsoft.Data.Sqlite;
 using SalesInventory.BusinessLogic.Controller;
 using SalesInventory.Model;
-using System.Text.RegularExpressions;
 
 namespace SalesInventory.BusinessLogic.Repository;
 
 /// <summary>
-/// Creates the database if needed and runs the scripts of the DB project in order:
-/// Table -> View -> StoredProc -> PostScript. All scripts are idempotent, so this is safe on every start.
+/// Creates the SQLite database file if needed and runs the scripts of the DB
+/// project in order: Table -> View -> PostScript. SQLite creates the file on
+/// first open, so unlike the SQL Server version there is no master database or
+/// CREATE DATABASE step. Every script is idempotent, so this is safe on each start.
 /// </summary>
 public static class DbSetup
 {
-    private static readonly string[] Folders = { "Table", "View", "StoredProc", "PostScript" };
+    private static readonly string[] Folders = { "Table", "View", "PostScript" };
 
     public static void EnsureDatabase(string scriptRoot)
     {
-        var builder = new SqlConnectionStringBuilder(Db.ConnectionString);
-        var dbName = builder.InitialCatalog;
-        if (string.IsNullOrWhiteSpace(dbName))
-            throw new InvalidOperationException("The connection string must specify a Database (Initial Catalog).");
+        EnsureDataFolderExists();
 
-        builder.InitialCatalog = "master";
-        using (var master = new SqlConnection(builder.ConnectionString))
-        {
-            master.Open();
-            using var cmd = new SqlCommand(
-                "IF DB_ID(@n) IS NULL BEGIN DECLARE @sql NVARCHAR(400) = N'CREATE DATABASE ' + QUOTENAME(@n); EXEC(@sql); END", master);
-            cmd.Parameters.AddWithValue("@n", dbName);
-            cmd.ExecuteNonQuery();
-        }
-
+        using var con = Db.Open();
         foreach (var folder in Folders)
         {
             var dir = Path.Combine(scriptRoot, folder);
             if (!Directory.Exists(dir)) throw new DirectoryNotFoundException("Database script folder not found: " + dir);
+
             foreach (var file in Directory.GetFiles(dir, "*.sql").OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
-                RunScript(file);
+                RunScript(con, file);
         }
 
         SeedDefaultUsers();
     }
 
-    private static void RunScript(string file)
+    /// <summary>SQLite will not create a missing directory for the database file.</summary>
+    private static void EnsureDataFolderExists()
+    {
+        var source = new SqliteConnectionStringBuilder(Db.ConnectionString).DataSource;
+        if (string.IsNullOrWhiteSpace(source)) return;
+        if (source.StartsWith("file:", StringComparison.OrdinalIgnoreCase)) return;
+        if (source.Equals(":memory:", StringComparison.OrdinalIgnoreCase)) return;
+
+        var folder = Path.GetDirectoryName(source);
+        if (!string.IsNullOrEmpty(folder)) Directory.CreateDirectory(folder);
+    }
+
+    private static void RunScript(SqliteConnection con, string file)
     {
         var text = File.ReadAllText(file);
-        var batches = Regex.Split(text, @"^\s*GO\s*$", RegexOptions.Multiline | RegexOptions.IgnoreCase);
-        using var con = Db.Open();
-        foreach (var batch in batches)
+        if (string.IsNullOrWhiteSpace(text)) return;
+
+        try
         {
-            if (string.IsNullOrWhiteSpace(batch)) continue;
-            try
-            {
-                using var cmd = new SqlCommand(batch, con) { CommandTimeout = 120 };
-                cmd.ExecuteNonQuery();
-            }
-            catch (SqlException ex)
-            {
-                throw new InvalidOperationException($"Script {Path.GetFileName(file)} failed: {ex.Message}", ex);
-            }
+            // SQLite has no GO batches: the whole file runs as one command.
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = text;
+            cmd.ExecuteNonQuery();
+        }
+        catch (SqliteException ex)
+        {
+            throw new InvalidOperationException($"Script {Path.GetFileName(file)} failed: {ex.Message}", ex);
         }
     }
 

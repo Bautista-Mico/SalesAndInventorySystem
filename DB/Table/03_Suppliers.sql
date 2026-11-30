@@ -1,9 +1,8 @@
-IF OBJECT_ID('dbo.Suppliers', 'U') IS NULL
-CREATE TABLE dbo.Suppliers
+-- Suppliers. Seeded from PostScript/02_SeedSuppliers.sql.
+CREATE TABLE IF NOT EXISTS Suppliers
 (
-    SupplierId  INT IDENTITY(1,1) PRIMARY KEY,
-    Name        NVARCHAR(150) NOT NULL,
-    ContactInfo NVARCHAR(300) NULL,
+    SupplierId  INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name        TEXT NOT NULL,
+    ContactInfo TEXT NULL,
     CONSTRAINT UQ_Suppliers_Name UNIQUE (Name)
 );
-GO

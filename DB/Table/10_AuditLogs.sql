@@ -1,10 +1,10 @@
-IF OBJECT_ID('dbo.AuditLogs', 'U') IS NULL
-CREATE TABLE dbo.AuditLogs
+-- Audit trail. UserId is intentionally not a foreign key: entries can outlive
+-- the user they refer to.
+CREATE TABLE IF NOT EXISTS AuditLogs
 (
-    AuditId   INT IDENTITY(1,1) PRIMARY KEY,
-    UserId    INT           NULL,
-    Action    NVARCHAR(60)  NOT NULL,
-    Details   NVARCHAR(400) NULL,
-    CreatedAt DATETIME2     NOT NULL DEFAULT SYSDATETIME()
+    AuditId   INTEGER PRIMARY KEY AUTOINCREMENT,
+    UserId    INTEGER NULL,
+    Action    TEXT NOT NULL,
+    Details   TEXT NULL,
+    CreatedAt TEXT NOT NULL DEFAULT (datetime('now','localtime'))
 );
-GO
