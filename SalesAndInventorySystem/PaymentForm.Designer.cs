@@ -185,7 +185,7 @@
             // PaymentForm
             // 
             AcceptButton = btnFinalize;
-            BackColor = Color.FromArgb(248, 250, 252);
+            BackColor = Color.AntiqueWhite;
             ClientSize = new Size(540, 520);
             Controls.Add(pnlTop);
             Controls.Add(pnlMid);

@@ -145,7 +145,7 @@
             // LoginForm
             // 
             AcceptButton = btnLogin;
-            BackColor = Color.FromArgb(248, 250, 252);
+            BackColor = Color.SeaShell;
             ClientSize = new Size(480, 600);
             Controls.Add(label1);
             Controls.Add(pictureBox1);

@@ -21,178 +21,210 @@
         /// <summary>Required method for Designer support - do not modify the contents of this method with the code editor.</summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.lblUsername = new System.Windows.Forms.Label();
-            this.txtUsername = new System.Windows.Forms.TextBox();
-            this.lblFullName = new System.Windows.Forms.Label();
-            this.txtFullName = new System.Windows.Forms.TextBox();
-            this.lblEmail = new System.Windows.Forms.Label();
-            this.txtEmail = new System.Windows.Forms.TextBox();
-            this.lblRole = new System.Windows.Forms.Label();
-            this.cmbRole = new System.Windows.Forms.ComboBox();
-            this.lblPassword = new System.Windows.Forms.Label();
-            this.txtPassword = new System.Windows.Forms.TextBox();
-            this.chkActive = new System.Windows.Forms.CheckBox();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.SuspendLayout();
+            lblUsername = new Label();
+            txtUsername = new TextBox();
+            lblFullName = new Label();
+            txtFullName = new TextBox();
+            lblEmail = new Label();
+            txtEmail = new TextBox();
+            lblRole = new Label();
+            cmbRole = new ComboBox();
+            lblPassword = new Label();
+            txtPassword = new TextBox();
+            chkActive = new CheckBox();
+            btnSave = new Button();
+            btnCancel = new Button();
+            SuspendLayout();
             // 
             // lblUsername
             // 
-            this.lblUsername.AutoSize = true;
-            this.lblUsername.BackColor = System.Drawing.Color.Transparent;
-            this.lblUsername.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lblUsername.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblUsername.Margin = new System.Windows.Forms.Padding(0, 8, 8, 0);
-            this.lblUsername.Text = "Username";
-            this.lblUsername.Location = new System.Drawing.Point(30, 16);
+            lblUsername.AutoSize = true;
+            lblUsername.BackColor = Color.Transparent;
+            lblUsername.Font = new Font("Segoe UI", 10F);
+            lblUsername.ForeColor = Color.FromArgb(100, 116, 139);
+            lblUsername.Location = new Point(30, 16);
+            lblUsername.Margin = new Padding(0, 8, 8, 0);
+            lblUsername.Name = "lblUsername";
+            lblUsername.Size = new Size(71, 19);
+            lblUsername.TabIndex = 0;
+            lblUsername.Text = "Username";
             // 
             // txtUsername
             // 
-            this.txtUsername.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtUsername.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.txtUsername.Margin = new System.Windows.Forms.Padding(0, 6, 10, 6);
-            this.txtUsername.Size = new System.Drawing.Size(300, 25);
-            this.txtUsername.Location = new System.Drawing.Point(30, 40);
+            txtUsername.BorderStyle = BorderStyle.FixedSingle;
+            txtUsername.Font = new Font("Segoe UI", 10F);
+            txtUsername.Location = new Point(30, 40);
+            txtUsername.Margin = new Padding(0, 6, 10, 6);
+            txtUsername.Name = "txtUsername";
+            txtUsername.Size = new Size(300, 25);
+            txtUsername.TabIndex = 1;
             // 
             // lblFullName
             // 
-            this.lblFullName.AutoSize = true;
-            this.lblFullName.BackColor = System.Drawing.Color.Transparent;
-            this.lblFullName.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lblFullName.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblFullName.Margin = new System.Windows.Forms.Padding(0, 8, 8, 0);
-            this.lblFullName.Text = "Full name";
-            this.lblFullName.Location = new System.Drawing.Point(30, 84);
+            lblFullName.AutoSize = true;
+            lblFullName.BackColor = Color.Transparent;
+            lblFullName.Font = new Font("Segoe UI", 10F);
+            lblFullName.ForeColor = Color.FromArgb(100, 116, 139);
+            lblFullName.Location = new Point(30, 84);
+            lblFullName.Margin = new Padding(0, 8, 8, 0);
+            lblFullName.Name = "lblFullName";
+            lblFullName.Size = new Size(68, 19);
+            lblFullName.TabIndex = 2;
+            lblFullName.Text = "Full name";
             // 
             // txtFullName
             // 
-            this.txtFullName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtFullName.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.txtFullName.Margin = new System.Windows.Forms.Padding(0, 6, 10, 6);
-            this.txtFullName.Size = new System.Drawing.Size(300, 25);
-            this.txtFullName.Location = new System.Drawing.Point(30, 108);
+            txtFullName.BorderStyle = BorderStyle.FixedSingle;
+            txtFullName.Font = new Font("Segoe UI", 10F);
+            txtFullName.Location = new Point(30, 108);
+            txtFullName.Margin = new Padding(0, 6, 10, 6);
+            txtFullName.Name = "txtFullName";
+            txtFullName.Size = new Size(300, 25);
+            txtFullName.TabIndex = 3;
             // 
             // lblEmail
             // 
-            this.lblEmail.AutoSize = true;
-            this.lblEmail.BackColor = System.Drawing.Color.Transparent;
-            this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblEmail.Margin = new System.Windows.Forms.Padding(0, 8, 8, 0);
-            this.lblEmail.Text = "Email";
-            this.lblEmail.Location = new System.Drawing.Point(30, 152);
+            lblEmail.AutoSize = true;
+            lblEmail.BackColor = Color.Transparent;
+            lblEmail.Font = new Font("Segoe UI", 10F);
+            lblEmail.ForeColor = Color.FromArgb(100, 116, 139);
+            lblEmail.Location = new Point(30, 152);
+            lblEmail.Margin = new Padding(0, 8, 8, 0);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(41, 19);
+            lblEmail.TabIndex = 4;
+            lblEmail.Text = "Email";
             // 
             // txtEmail
             // 
-            this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.txtEmail.Margin = new System.Windows.Forms.Padding(0, 6, 10, 6);
-            this.txtEmail.Size = new System.Drawing.Size(300, 25);
-            this.txtEmail.Location = new System.Drawing.Point(30, 176);
+            txtEmail.BorderStyle = BorderStyle.FixedSingle;
+            txtEmail.Font = new Font("Segoe UI", 10F);
+            txtEmail.Location = new Point(30, 176);
+            txtEmail.Margin = new Padding(0, 6, 10, 6);
+            txtEmail.Name = "txtEmail";
+            txtEmail.Size = new Size(300, 25);
+            txtEmail.TabIndex = 5;
             // 
             // lblRole
             // 
-            this.lblRole.AutoSize = true;
-            this.lblRole.BackColor = System.Drawing.Color.Transparent;
-            this.lblRole.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lblRole.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblRole.Margin = new System.Windows.Forms.Padding(0, 8, 8, 0);
-            this.lblRole.Text = "Role";
-            this.lblRole.Location = new System.Drawing.Point(30, 220);
+            lblRole.AutoSize = true;
+            lblRole.BackColor = Color.Transparent;
+            lblRole.Font = new Font("Segoe UI", 10F);
+            lblRole.ForeColor = Color.FromArgb(100, 116, 139);
+            lblRole.Location = new Point(30, 220);
+            lblRole.Margin = new Padding(0, 8, 8, 0);
+            lblRole.Name = "lblRole";
+            lblRole.Size = new Size(35, 19);
+            lblRole.TabIndex = 6;
+            lblRole.Text = "Role";
             // 
             // cmbRole
             // 
-            this.cmbRole.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbRole.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.cmbRole.FormattingEnabled = true;
-            this.cmbRole.Margin = new System.Windows.Forms.Padding(0, 6, 10, 6);
-            this.cmbRole.Size = new System.Drawing.Size(300, 25);
-            this.cmbRole.Location = new System.Drawing.Point(30, 244);
+            cmbRole.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbRole.Font = new Font("Segoe UI", 10F);
+            cmbRole.FormattingEnabled = true;
+            cmbRole.Location = new Point(30, 244);
+            cmbRole.Margin = new Padding(0, 6, 10, 6);
+            cmbRole.Name = "cmbRole";
+            cmbRole.Size = new Size(300, 25);
+            cmbRole.TabIndex = 7;
             // 
             // lblPassword
             // 
-            this.lblPassword.AutoSize = true;
-            this.lblPassword.BackColor = System.Drawing.Color.Transparent;
-            this.lblPassword.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lblPassword.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblPassword.Margin = new System.Windows.Forms.Padding(0, 8, 8, 0);
-            this.lblPassword.Text = "Password";
-            this.lblPassword.Location = new System.Drawing.Point(30, 288);
+            lblPassword.AutoSize = true;
+            lblPassword.BackColor = Color.Transparent;
+            lblPassword.Font = new Font("Segoe UI", 10F);
+            lblPassword.ForeColor = Color.FromArgb(100, 116, 139);
+            lblPassword.Location = new Point(30, 288);
+            lblPassword.Margin = new Padding(0, 8, 8, 0);
+            lblPassword.Name = "lblPassword";
+            lblPassword.Size = new Size(67, 19);
+            lblPassword.TabIndex = 8;
+            lblPassword.Text = "Password";
             // 
             // txtPassword
             // 
-            this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.txtPassword.Margin = new System.Windows.Forms.Padding(0, 6, 10, 6);
-            this.txtPassword.PlaceholderText = "Minimum 8 characters";
-            this.txtPassword.Size = new System.Drawing.Size(300, 25);
-            this.txtPassword.Location = new System.Drawing.Point(30, 312);
-            this.txtPassword.UseSystemPasswordChar = true;
+            txtPassword.BorderStyle = BorderStyle.FixedSingle;
+            txtPassword.Font = new Font("Segoe UI", 10F);
+            txtPassword.Location = new Point(30, 312);
+            txtPassword.Margin = new Padding(0, 6, 10, 6);
+            txtPassword.Name = "txtPassword";
+            txtPassword.PlaceholderText = "Minimum 8 characters";
+            txtPassword.Size = new Size(300, 25);
+            txtPassword.TabIndex = 9;
+            txtPassword.UseSystemPasswordChar = true;
             // 
             // chkActive
             // 
-            this.chkActive.AutoSize = true;
-            this.chkActive.Checked = true;
-            this.chkActive.Location = new System.Drawing.Point(30, 356);
-            this.chkActive.Text = "Account is active";
+            chkActive.AutoSize = true;
+            chkActive.Checked = true;
+            chkActive.CheckState = CheckState.Checked;
+            chkActive.Location = new Point(30, 356);
+            chkActive.Name = "chkActive";
+            chkActive.Size = new Size(130, 23);
+            chkActive.TabIndex = 10;
+            chkActive.Text = "Account is active";
             // 
             // btnSave
             // 
-            this.btnSave.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
-            this.btnSave.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Margin = new System.Windows.Forms.Padding(0, 4, 10, 4);
-            this.btnSave.Size = new System.Drawing.Size(120, 40);
-            this.btnSave.Text = "Save";
-            this.btnSave.UseVisualStyleBackColor = false;
-            this.btnSave.FlatAppearance.BorderSize = 0;
-            this.btnSave.Location = new System.Drawing.Point(130, 410);
-            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            btnSave.BackColor = Color.FromArgb(17, 24, 39);
+            btnSave.Cursor = Cursors.Hand;
+            btnSave.FlatAppearance.BorderSize = 0;
+            btnSave.FlatStyle = FlatStyle.Flat;
+            btnSave.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnSave.ForeColor = Color.White;
+            btnSave.Location = new Point(130, 410);
+            btnSave.Margin = new Padding(0, 4, 10, 4);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(120, 40);
+            btnSave.TabIndex = 11;
+            btnSave.Text = "Save";
+            btnSave.UseVisualStyleBackColor = false;
+            btnSave.Click += btnSave_Click;
             // 
             // btnCancel
             // 
-            this.btnCancel.BackColor = System.Drawing.Color.FromArgb(226, 232, 240);
-            this.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.btnCancel.Margin = new System.Windows.Forms.Padding(0, 4, 10, 4);
-            this.btnCancel.Size = new System.Drawing.Size(100, 40);
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = false;
-            this.btnCancel.FlatAppearance.BorderSize = 0;
-            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancel.Location = new System.Drawing.Point(260, 410);
+            btnCancel.BackColor = Color.FromArgb(226, 232, 240);
+            btnCancel.Cursor = Cursors.Hand;
+            btnCancel.DialogResult = DialogResult.Cancel;
+            btnCancel.FlatAppearance.BorderSize = 0;
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnCancel.ForeColor = Color.FromArgb(30, 41, 59);
+            btnCancel.Location = new Point(260, 410);
+            btnCancel.Margin = new Padding(0, 4, 10, 4);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(100, 40);
+            btnCancel.TabIndex = 12;
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = false;
             // 
             // UserEditForm
             // 
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(380, 470);
-            this.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.Text = "Edit user";
-            this.Controls.Add(this.lblUsername);
-            this.Controls.Add(this.txtUsername);
-            this.Controls.Add(this.lblFullName);
-            this.Controls.Add(this.txtFullName);
-            this.Controls.Add(this.lblEmail);
-            this.Controls.Add(this.txtEmail);
-            this.Controls.Add(this.lblRole);
-            this.Controls.Add(this.cmbRole);
-            this.Controls.Add(this.lblPassword);
-            this.Controls.Add(this.txtPassword);
-            this.Controls.Add(this.chkActive);
-            this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.btnCancel);
-            this.Name = "UserEditForm";
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            BackColor = Color.AntiqueWhite;
+            ClientSize = new Size(380, 470);
+            Controls.Add(lblUsername);
+            Controls.Add(txtUsername);
+            Controls.Add(lblFullName);
+            Controls.Add(txtFullName);
+            Controls.Add(lblEmail);
+            Controls.Add(txtEmail);
+            Controls.Add(lblRole);
+            Controls.Add(cmbRole);
+            Controls.Add(lblPassword);
+            Controls.Add(txtPassword);
+            Controls.Add(chkActive);
+            Controls.Add(btnSave);
+            Controls.Add(btnCancel);
+            Font = new Font("Segoe UI", 10F);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "UserEditForm";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Edit user";
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion

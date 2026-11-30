@@ -25,9 +25,6 @@
             pnlTop = new Panel();
             lblInvoice = new Label();
             lblMeta = new Label();
-            lblTax = new Label();
-            cmbTax = new ComboBox();
-            txtTin = new TextBox();
             pnlPaper = new Panel();
             txtPreview = new TextBox();
             flpButtons = new FlowLayoutPanel();
@@ -40,7 +37,7 @@
             // 
             // tlpMain
             // 
-            tlpMain.BackColor = Color.Transparent;
+            tlpMain.BackColor = Color.AntiqueWhite;
             tlpMain.ColumnCount = 1;
             tlpMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             tlpMain.Controls.Add(pnlTop, 0, 0);
@@ -63,9 +60,6 @@
             pnlTop.BorderStyle = BorderStyle.FixedSingle;
             pnlTop.Controls.Add(lblInvoice);
             pnlTop.Controls.Add(lblMeta);
-            pnlTop.Controls.Add(lblTax);
-            pnlTop.Controls.Add(cmbTax);
-            pnlTop.Controls.Add(txtTin);
             pnlTop.Dock = DockStyle.Fill;
             pnlTop.Location = new Point(19, 19);
             pnlTop.Name = "pnlTop";
@@ -94,42 +88,8 @@
             lblMeta.Location = new Point(12, 40);
             lblMeta.Margin = new Padding(0, 8, 8, 0);
             lblMeta.Name = "lblMeta";
-            lblMeta.Size = new Size(60, 19);
-            lblMeta.TabIndex = 1;            // 
-            // lblTax
-            // 
-            lblTax.AutoSize = true;
-            lblTax.BackColor = Color.Transparent;
-            lblTax.Font = new Font("Segoe UI", 10F);
-            lblTax.ForeColor = Color.FromArgb(100, 116, 139);
-            lblTax.Location = new Point(300, 42);
-            lblTax.Margin = new Padding(0, 8, 8, 0);
-            lblTax.Name = "lblTax";
-            lblTax.Size = new Size(30, 19);
-            lblTax.TabIndex = 2;
-            lblTax.Text = "Tax:";
-            // 
-            // cmbTax
-            // 
-            cmbTax.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbTax.Font = new Font("Segoe UI", 10F);
-            cmbTax.FormattingEnabled = true;
-            cmbTax.Location = new Point(338, 36);
-            cmbTax.Margin = new Padding(0, 6, 10, 6);
-            cmbTax.Name = "cmbTax";
-            cmbTax.Size = new Size(130, 25);
-            cmbTax.TabIndex = 3;
-            // 
-            // txtTin
-            // 
-            txtTin.BorderStyle = BorderStyle.FixedSingle;
-            txtTin.Font = new Font("Segoe UI", 10F);
-            txtTin.Location = new Point(478, 38);
-            txtTin.Margin = new Padding(0, 6, 10, 6);
-            txtTin.Name = "txtTin";
-            txtTin.PlaceholderText = "Business TIN";
-            txtTin.Size = new Size(130, 25);
-            txtTin.TabIndex = 4;
+            lblMeta.Size = new Size(0, 19);
+            lblMeta.TabIndex = 1;
             // 
             // pnlPaper
             // 
@@ -180,7 +140,7 @@
             btnPrint.Location = new Point(0, 6);
             btnPrint.Margin = new Padding(0, 4, 10, 4);
             btnPrint.Name = "btnPrint";
-            btnPrint.Size = new Size(582, 40);
+            btnPrint.Size = new Size(741, 40);
             btnPrint.TabIndex = 0;
             btnPrint.Text = "Print";
             btnPrint.UseVisualStyleBackColor = false;
@@ -211,9 +171,6 @@
         private System.Windows.Forms.Panel pnlTop;
         private System.Windows.Forms.Label lblInvoice;
         private System.Windows.Forms.Label lblMeta;
-        private System.Windows.Forms.Label lblTax;
-        private System.Windows.Forms.ComboBox cmbTax;
-        private System.Windows.Forms.TextBox txtTin;
         private System.Windows.Forms.Panel pnlPaper;
         private System.Windows.Forms.TextBox txtPreview;
         private System.Windows.Forms.FlowLayoutPanel flpButtons;

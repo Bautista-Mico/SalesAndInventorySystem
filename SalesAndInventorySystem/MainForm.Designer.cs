@@ -82,7 +82,7 @@
             // 
             // flpNav
             // 
-            flpNav.BackColor = Color.DarkSlateGray;
+            flpNav.BackColor = Color.LightGoldenrodYellow;
             flpNav.Dock = DockStyle.Fill;
             flpNav.FlowDirection = FlowDirection.TopDown;
             flpNav.Location = new Point(0, 66);
@@ -151,7 +151,7 @@
             // 
             // MainForm
             // 
-            BackColor = Color.FromArgb(248, 250, 252);
+            BackColor = Color.AntiqueWhite;
             ClientSize = new Size(1084, 661);
             Controls.Add(pnlBody);
             Controls.Add(pnlSide);
