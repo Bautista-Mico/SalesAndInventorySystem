@@ -1,5 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
-using SalesInventory.Model;
+﻿using SalesInventory.Model;
 using System.Data;
 
 namespace SalesInventory.BusinessLogic.Repository;

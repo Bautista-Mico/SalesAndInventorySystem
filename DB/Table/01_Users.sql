@@ -1,18 +1,18 @@
-IF OBJECT_ID('dbo.Users', 'U') IS NULL
-CREATE TABLE dbo.Users
+-- Login accounts, roles and lockout state.
+-- Dates/times are stored as TEXT in ISO form: 'yyyy-MM-dd HH:mm:ss' (see Db.P).
+CREATE TABLE IF NOT EXISTS Users
 (
-    UserId         INT IDENTITY(1,1) PRIMARY KEY,
-    Username       NVARCHAR(50)  NOT NULL,
-    Email          NVARCHAR(120) NOT NULL,
-    FullName       NVARCHAR(120) NOT NULL,
-    PasswordHash   NVARCHAR(200) NOT NULL,
-    Role           NVARCHAR(30)  NOT NULL CHECK (Role IN ('Administrator','StoreManager','Cashier','InventoryStaff')),
-    IsActive       BIT           NOT NULL DEFAULT 1,
-    FailedAttempts INT           NOT NULL DEFAULT 0,
-    LockoutEnd     DATETIME2     NULL,
-    LastLoginAt    DATETIME2     NULL,
-    CreatedAt      DATETIME2     NOT NULL DEFAULT SYSDATETIME(),
+    UserId         INTEGER PRIMARY KEY AUTOINCREMENT,
+    Username       TEXT    NOT NULL,
+    Email          TEXT    NOT NULL,
+    FullName       TEXT    NOT NULL,
+    PasswordHash   TEXT    NOT NULL,
+    Role           TEXT    NOT NULL CONSTRAINT ck_Users_Role CHECK (Role IN ('Administrator','StoreManager','Cashier','InventoryStaff')),
+    IsActive       INTEGER NOT NULL DEFAULT 1 CONSTRAINT ck_Users_IsActive CHECK (IsActive IN (0,1)),
+    FailedAttempts INTEGER NOT NULL DEFAULT 0,
+    LockoutEnd     TEXT    NULL,
+    LastLoginAt    TEXT    NULL,
+    CreatedAt      TEXT    NOT NULL DEFAULT (datetime('now','localtime')),
     CONSTRAINT UQ_Users_Username UNIQUE (Username),
     CONSTRAINT UQ_Users_Email UNIQUE (Email)
 );
-GO

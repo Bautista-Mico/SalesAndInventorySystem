@@ -1,17 +1,16 @@
--- Append-only stock ledger. Rows are never updated or deleted; corrections are new rows.
-IF OBJECT_ID('dbo.StockMovements', 'U') IS NULL
-CREATE TABLE dbo.StockMovements
+-- Append-only stock ledger. Rows are never updated or deleted; corrections are
+-- new rows. Quantity is a signed change.
+CREATE TABLE IF NOT EXISTS StockMovements
 (
-    MovementId INT IDENTITY(1,1) PRIMARY KEY,
-    ProductId  INT           NOT NULL REFERENCES dbo.Products(ProductId),
-    ActionType NVARCHAR(40)  NOT NULL,
-    Quantity   INT           NOT NULL,          -- signed change
-    QtyBefore  INT           NOT NULL,
-    QtyAfter   INT           NOT NULL,
-    Location   NVARCHAR(100) NULL,
-    Reference  NVARCHAR(100) NULL,
-    Reason     NVARCHAR(200) NULL,
-    UserId     INT           NULL REFERENCES dbo.Users(UserId),
-    CreatedAt  DATETIME2     NOT NULL DEFAULT SYSDATETIME()
+    MovementId INTEGER PRIMARY KEY AUTOINCREMENT,
+    ProductId  INTEGER NOT NULL REFERENCES Products(ProductId),
+    ActionType TEXT    NOT NULL,
+    Quantity   INTEGER NOT NULL,
+    QtyBefore  INTEGER NOT NULL,
+    QtyAfter   INTEGER NOT NULL,
+    Location   TEXT    NULL,
+    Reference  TEXT    NULL,
+    Reason     TEXT    NULL,
+    UserId     INTEGER NULL REFERENCES Users(UserId),
+    CreatedAt  TEXT    NOT NULL DEFAULT (datetime('now','localtime'))
 );
-GO

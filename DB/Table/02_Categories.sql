@@ -1,8 +1,7 @@
-IF OBJECT_ID('dbo.Categories', 'U') IS NULL
-CREATE TABLE dbo.Categories
+-- Product categories. Seeded from PostScript/01_SeedCategories.sql.
+CREATE TABLE IF NOT EXISTS Categories
 (
-    CategoryId INT IDENTITY(1,1) PRIMARY KEY,
-    Name       NVARCHAR(100) NOT NULL,
+    CategoryId INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name       TEXT    NOT NULL,
     CONSTRAINT UQ_Categories_Name UNIQUE (Name)
 );
-GO

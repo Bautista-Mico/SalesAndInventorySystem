@@ -1,12 +1,11 @@
-IF OBJECT_ID('dbo.Payments', 'U') IS NULL
-CREATE TABLE dbo.Payments
+-- Payment attempts against a sale (card/wallet gateways and cash).
+CREATE TABLE IF NOT EXISTS Payments
 (
-    PaymentId   INT IDENTITY(1,1) PRIMARY KEY,
-    SaleId      INT           NOT NULL REFERENCES dbo.Sales(SaleId),
-    PaymentMode NVARCHAR(20)  NOT NULL,
-    Amount      DECIMAL(18,2) NOT NULL,
-    Reference   NVARCHAR(100) NULL,
-    Status      NVARCHAR(12)  NOT NULL DEFAULT 'Success' CHECK (Status IN ('Pending','Success','Refunded')),
-    CreatedAt   DATETIME2     NOT NULL DEFAULT SYSDATETIME()
+    PaymentId   INTEGER PRIMARY KEY AUTOINCREMENT,
+    SaleId      INTEGER NOT NULL REFERENCES Sales(SaleId),
+    PaymentMode TEXT    NOT NULL,
+    Amount      REAL    NOT NULL,
+    Reference   TEXT    NULL,
+    Status      TEXT    NOT NULL DEFAULT 'Success' CONSTRAINT ck_Payments_Status CHECK (Status IN ('Pending','Success','Refunded')),
+    CreatedAt   TEXT    NOT NULL DEFAULT (datetime('now','localtime'))
 );
-GO

@@ -1,11 +1,10 @@
-IF OBJECT_ID('dbo.SuspendedTransactions', 'U') IS NULL
-CREATE TABLE dbo.SuspendedTransactions
+-- Held ("suspended") carts waiting to be resumed by a cashier.
+CREATE TABLE IF NOT EXISTS SuspendedTransactions
 (
-    SuspendedId  INT IDENTITY(1,1) PRIMARY KEY,
-    CashierId    INT           NOT NULL REFERENCES dbo.Users(UserId),
-    CustomerType NVARCHAR(20)  NOT NULL,
-    CustomerRef  NVARCHAR(50)  NULL,
-    CartJson     NVARCHAR(MAX) NOT NULL,
-    CreatedAt    DATETIME2     NOT NULL DEFAULT SYSDATETIME()
+    SuspendedId  INTEGER PRIMARY KEY AUTOINCREMENT,
+    CashierId    INTEGER NOT NULL REFERENCES Users(UserId),
+    CustomerType TEXT    NOT NULL,
+    CustomerRef  TEXT    NULL,
+    CartJson     TEXT    NOT NULL,
+    CreatedAt    TEXT    NOT NULL DEFAULT (datetime('now','localtime'))
 );
-GO

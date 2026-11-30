@@ -92,7 +92,6 @@ public partial class MainForm : Form, IMessageFilter
         Close();
     }
 
-    // ---- 15-minute inactivity timeout ----
     public bool PreFilterMessage(ref Message m)
     {
         if (m.Msg == 0x100 || m.Msg == 0x200 || m.Msg == 0x201 || m.Msg == 0x20A) _lastActivity = DateTime.Now;
@@ -101,7 +100,7 @@ public partial class MainForm : Form, IMessageFilter
 
     private void CheckIdle()
     {
-        if (ActiveForm != this) return;   // a dialog is open - the cashier is mid-transaction
+        if (ActiveForm != this) return;   
         if ((DateTime.Now - _lastActivity).TotalMinutes >= AuthController.SessionTimeoutMinutes)
         {
             idleTimer.Stop();
