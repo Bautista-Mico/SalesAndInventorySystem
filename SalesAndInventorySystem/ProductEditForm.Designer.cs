@@ -29,25 +29,17 @@
             numReorder = new NumericUpDown();
             numQty = new NumericUpDown();
             lblQty = new Label();
-            lblLocation = new Label();
-            txtLocation = new TextBox();
-            flpImage = new FlowLayoutPanel();
-            btnBrowse = new Button();
-            picProduct = new PictureBox();
-            lblImage = new Label();
             numPrice = new NumericUpDown();
             lblPrice = new Label();
             numCost = new NumericUpDown();
             lblCost = new Label();
-            cmbUom = new ComboBox();
-            lblUom = new Label();
             flpSupplier = new FlowLayoutPanel();
-            btnNewSupplier = new Button();
             cmbSupplier = new ComboBox();
+            btnNewSupplier = new Button();
             lblSupplier = new Label();
             flpCategory = new FlowLayoutPanel();
-            btnNewCategory = new Button();
             cmbCategory = new ComboBox();
+            btnNewCategory = new Button();
             lblCategory = new Label();
             txtSpec = new TextBox();
             lblSpec = new Label();
@@ -61,8 +53,6 @@
             flpBottom.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numReorder).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numQty).BeginInit();
-            flpImage.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)picProduct).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numPrice).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numCost).BeginInit();
             flpSupplier.SuspendLayout();
@@ -122,7 +112,7 @@
             lblReorder.BackColor = Color.Transparent;
             lblReorder.Font = new Font("Segoe UI", 10F);
             lblReorder.ForeColor = Color.FromArgb(71, 85, 105);
-            lblReorder.Location = new Point(20, 455);
+            lblReorder.Location = new Point(20, 381);
             lblReorder.Margin = new Padding(0, 8, 8, 0);
             lblReorder.Name = "lblReorder";
             lblReorder.Size = new Size(103, 19);
@@ -135,7 +125,7 @@
             lblBlank.BackColor = Color.Transparent;
             lblBlank.Font = new Font("Segoe UI", 10F);
             lblBlank.ForeColor = Color.FromArgb(71, 85, 105);
-            lblBlank.Location = new Point(20, 486);
+            lblBlank.Location = new Point(20, 412);
             lblBlank.Margin = new Padding(0, 8, 8, 0);
             lblBlank.Name = "lblBlank";
             lblBlank.Size = new Size(0, 19);
@@ -143,7 +133,7 @@
             // 
             // numReorder
             // 
-            numReorder.Location = new Point(155, 450);
+            numReorder.Location = new Point(155, 376);
             numReorder.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
             numReorder.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             numReorder.Name = "numReorder";
@@ -153,7 +143,7 @@
             // 
             // numQty
             // 
-            numQty.Location = new Point(155, 419);
+            numQty.Location = new Point(155, 345);
             numQty.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
             numQty.Name = "numQty";
             numQty.Size = new Size(150, 25);
@@ -165,96 +155,17 @@
             lblQty.BackColor = Color.Transparent;
             lblQty.Font = new Font("Segoe UI", 10F);
             lblQty.ForeColor = Color.FromArgb(71, 85, 105);
-            lblQty.Location = new Point(20, 424);
+            lblQty.Location = new Point(20, 350);
             lblQty.Margin = new Padding(0, 8, 8, 0);
             lblQty.Name = "lblQty";
             lblQty.Size = new Size(118, 19);
             lblQty.TabIndex = 24;
             lblQty.Text = "Quantity on hand";
             // 
-            // lblLocation
-            // 
-            lblLocation.AutoSize = true;
-            lblLocation.BackColor = Color.Transparent;
-            lblLocation.Font = new Font("Segoe UI", 10F);
-            lblLocation.ForeColor = Color.FromArgb(71, 85, 105);
-            lblLocation.Location = new Point(20, 387);
-            lblLocation.Margin = new Padding(0, 8, 8, 0);
-            lblLocation.Name = "lblLocation";
-            lblLocation.Size = new Size(108, 19);
-            lblLocation.TabIndex = 22;
-            lblLocation.Text = "Storage location";
-            // 
-            // txtLocation
-            // 
-            txtLocation.BorderStyle = BorderStyle.FixedSingle;
-            txtLocation.Font = new Font("Segoe UI", 10F);
-            txtLocation.Location = new Point(152, 385);
-            txtLocation.Margin = new Padding(0, 6, 10, 6);
-            txtLocation.Name = "txtLocation";
-            txtLocation.PlaceholderText = "e.g. Warehouse A, Shelf B";
-            txtLocation.Size = new Size(320, 25);
-            txtLocation.TabIndex = 23;
-            // 
-            // flpImage
-            // 
-            flpImage.AutoSize = true;
-            flpImage.BackColor = Color.Transparent;
-            flpImage.Controls.Add(picProduct);
-            flpImage.Controls.Add(btnBrowse);
-            flpImage.Dock = DockStyle.Fill;
-            flpImage.Location = new Point(155, 508);
-            flpImage.Name = "flpImage";
-            flpImage.Padding = new Padding(0, 2, 0, 2);
-            flpImage.Size = new Size(462, 126);
-            flpImage.TabIndex = 29;
-            flpImage.WrapContents = false;
-            // 
-            // btnBrowse
-            // 
-            btnBrowse.BackColor = Color.FromArgb(226, 232, 240);
-            btnBrowse.Cursor = Cursors.Hand;
-            btnBrowse.FlatAppearance.BorderSize = 0;
-            btnBrowse.FlatStyle = FlatStyle.Flat;
-            btnBrowse.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnBrowse.ForeColor = Color.FromArgb(30, 41, 59);
-            btnBrowse.Location = new Point(116, 6);
-            btnBrowse.Margin = new Padding(0, 4, 10, 4);
-            btnBrowse.Name = "btnBrowse";
-            btnBrowse.Size = new Size(100, 40);
-            btnBrowse.TabIndex = 1;
-            btnBrowse.Text = "Browse...";
-            btnBrowse.UseVisualStyleBackColor = false;
-            btnBrowse.Click += btnBrowse_Click;
-            // 
-            // picProduct
-            // 
-            picProduct.BackColor = Color.White;
-            picProduct.BorderStyle = BorderStyle.FixedSingle;
-            picProduct.Location = new Point(3, 5);
-            picProduct.Name = "picProduct";
-            picProduct.Size = new Size(110, 110);
-            picProduct.SizeMode = PictureBoxSizeMode.Zoom;
-            picProduct.TabIndex = 0;
-            picProduct.TabStop = false;
-            // 
-            // lblImage
-            // 
-            lblImage.AutoSize = true;
-            lblImage.BackColor = Color.Transparent;
-            lblImage.Font = new Font("Segoe UI", 10F);
-            lblImage.ForeColor = Color.FromArgb(71, 85, 105);
-            lblImage.Location = new Point(20, 513);
-            lblImage.Margin = new Padding(0, 8, 8, 0);
-            lblImage.Name = "lblImage";
-            lblImage.Size = new Size(98, 19);
-            lblImage.TabIndex = 28;
-            lblImage.Text = "Product image";
-            // 
             // numPrice
             // 
             numPrice.DecimalPlaces = 2;
-            numPrice.Location = new Point(155, 351);
+            numPrice.Location = new Point(155, 314);
             numPrice.Maximum = new decimal(new int[] { 10000000, 0, 0, 0 });
             numPrice.Name = "numPrice";
             numPrice.Size = new Size(150, 25);
@@ -267,7 +178,7 @@
             lblPrice.BackColor = Color.Transparent;
             lblPrice.Font = new Font("Segoe UI", 10F);
             lblPrice.ForeColor = Color.FromArgb(71, 85, 105);
-            lblPrice.Location = new Point(20, 356);
+            lblPrice.Location = new Point(20, 319);
             lblPrice.Margin = new Padding(0, 8, 8, 0);
             lblPrice.Name = "lblPrice";
             lblPrice.Size = new Size(91, 19);
@@ -277,7 +188,7 @@
             // numCost
             // 
             numCost.DecimalPlaces = 2;
-            numCost.Location = new Point(155, 320);
+            numCost.Location = new Point(155, 283);
             numCost.Maximum = new decimal(new int[] { 10000000, 0, 0, 0 });
             numCost.Name = "numCost";
             numCost.Size = new Size(150, 25);
@@ -290,36 +201,12 @@
             lblCost.BackColor = Color.Transparent;
             lblCost.Font = new Font("Segoe UI", 10F);
             lblCost.ForeColor = Color.FromArgb(71, 85, 105);
-            lblCost.Location = new Point(20, 325);
+            lblCost.Location = new Point(20, 288);
             lblCost.Margin = new Padding(0, 8, 8, 0);
             lblCost.Name = "lblCost";
             lblCost.Size = new Size(64, 19);
             lblCost.TabIndex = 14;
             lblCost.Text = "Unit cost";
-            // 
-            // cmbUom
-            // 
-            cmbUom.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbUom.Font = new Font("Segoe UI", 10F);
-            cmbUom.FormattingEnabled = true;
-            cmbUom.Location = new Point(152, 286);
-            cmbUom.Margin = new Padding(0, 6, 10, 6);
-            cmbUom.Name = "cmbUom";
-            cmbUom.Size = new Size(150, 25);
-            cmbUom.TabIndex = 13;
-            // 
-            // lblUom
-            // 
-            lblUom.AutoSize = true;
-            lblUom.BackColor = Color.Transparent;
-            lblUom.Font = new Font("Segoe UI", 10F);
-            lblUom.ForeColor = Color.FromArgb(71, 85, 105);
-            lblUom.Location = new Point(20, 288);
-            lblUom.Margin = new Padding(0, 8, 8, 0);
-            lblUom.Name = "lblUom";
-            lblUom.Size = new Size(107, 19);
-            lblUom.TabIndex = 12;
-            lblUom.Text = "Unit of measure";
             // 
             // flpSupplier
             // 
@@ -334,6 +221,17 @@
             flpSupplier.Size = new Size(462, 52);
             flpSupplier.TabIndex = 11;
             flpSupplier.WrapContents = false;
+            // 
+            // cmbSupplier
+            // 
+            cmbSupplier.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbSupplier.Font = new Font("Segoe UI", 10F);
+            cmbSupplier.FormattingEnabled = true;
+            cmbSupplier.Location = new Point(0, 8);
+            cmbSupplier.Margin = new Padding(0, 6, 10, 6);
+            cmbSupplier.Name = "cmbSupplier";
+            cmbSupplier.Size = new Size(320, 25);
+            cmbSupplier.TabIndex = 0;
             // 
             // btnNewSupplier
             // 
@@ -351,17 +249,6 @@
             btnNewSupplier.Text = "+";
             btnNewSupplier.UseVisualStyleBackColor = false;
             btnNewSupplier.Click += btnNewSupplier_Click;
-            // 
-            // cmbSupplier
-            // 
-            cmbSupplier.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbSupplier.Font = new Font("Segoe UI", 10F);
-            cmbSupplier.FormattingEnabled = true;
-            cmbSupplier.Location = new Point(0, 8);
-            cmbSupplier.Margin = new Padding(0, 6, 10, 6);
-            cmbSupplier.Name = "cmbSupplier";
-            cmbSupplier.Size = new Size(320, 25);
-            cmbSupplier.TabIndex = 0;
             // 
             // lblSupplier
             // 
@@ -390,6 +277,17 @@
             flpCategory.TabIndex = 9;
             flpCategory.WrapContents = false;
             // 
+            // cmbCategory
+            // 
+            cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbCategory.Font = new Font("Segoe UI", 10F);
+            cmbCategory.FormattingEnabled = true;
+            cmbCategory.Location = new Point(0, 8);
+            cmbCategory.Margin = new Padding(0, 6, 10, 6);
+            cmbCategory.Name = "cmbCategory";
+            cmbCategory.Size = new Size(320, 25);
+            cmbCategory.TabIndex = 0;
+            // 
             // btnNewCategory
             // 
             btnNewCategory.BackColor = Color.FromArgb(226, 232, 240);
@@ -406,17 +304,6 @@
             btnNewCategory.Text = "+";
             btnNewCategory.UseVisualStyleBackColor = false;
             btnNewCategory.Click += btnNewCategory_Click;
-            // 
-            // cmbCategory
-            // 
-            cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbCategory.Font = new Font("Segoe UI", 10F);
-            cmbCategory.FormattingEnabled = true;
-            cmbCategory.Location = new Point(0, 8);
-            cmbCategory.Margin = new Padding(0, 6, 10, 6);
-            cmbCategory.Name = "cmbCategory";
-            cmbCategory.Size = new Size(320, 25);
-            cmbCategory.TabIndex = 0;
             // 
             // lblCategory
             // 
@@ -508,7 +395,7 @@
             txtSku.Location = new Point(152, 22);
             txtSku.Margin = new Padding(0, 6, 10, 6);
             txtSku.Name = "txtSku";
-            txtSku.PlaceholderText = "Leave blank to auto-generate";
+            txtSku.PlaceholderText = "Leave blank Or Enter";
             txtSku.Size = new Size(320, 25);
             txtSku.TabIndex = 1;
             // 
@@ -543,16 +430,10 @@
             tlpFields.Controls.Add(flpCategory, 1, 4);
             tlpFields.Controls.Add(lblSupplier, 0, 5);
             tlpFields.Controls.Add(flpSupplier, 1, 5);
-            tlpFields.Controls.Add(lblUom, 0, 6);
-            tlpFields.Controls.Add(cmbUom, 1, 6);
             tlpFields.Controls.Add(lblCost, 0, 7);
             tlpFields.Controls.Add(numCost, 1, 7);
             tlpFields.Controls.Add(lblPrice, 0, 8);
             tlpFields.Controls.Add(numPrice, 1, 8);
-            tlpFields.Controls.Add(lblImage, 0, 14);
-            tlpFields.Controls.Add(flpImage, 1, 14);
-            tlpFields.Controls.Add(txtLocation, 1, 10);
-            tlpFields.Controls.Add(lblLocation, 0, 10);
             tlpFields.Controls.Add(lblQty, 0, 11);
             tlpFields.Controls.Add(numQty, 1, 11);
             tlpFields.Controls.Add(numReorder, 1, 12);
@@ -562,7 +443,7 @@
             tlpFields.Location = new Point(0, 0);
             tlpFields.Name = "tlpFields";
             tlpFields.Padding = new Padding(20, 16, 20, 0);
-            tlpFields.RowCount = 15;
+            tlpFields.RowCount = 14;
             tlpFields.RowStyles.Add(new RowStyle());
             tlpFields.RowStyles.Add(new RowStyle());
             tlpFields.RowStyles.Add(new RowStyle());
@@ -577,7 +458,7 @@
             tlpFields.RowStyles.Add(new RowStyle());
             tlpFields.RowStyles.Add(new RowStyle());
             tlpFields.RowStyles.Add(new RowStyle());
-            tlpFields.RowStyles.Add(new RowStyle());
+            tlpFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             tlpFields.Size = new Size(640, 637);
             tlpFields.TabIndex = 0;
             // 
@@ -597,8 +478,6 @@
             flpBottom.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)numReorder).EndInit();
             ((System.ComponentModel.ISupportInitialize)numQty).EndInit();
-            flpImage.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)picProduct).EndInit();
             ((System.ComponentModel.ISupportInitialize)numPrice).EndInit();
             ((System.ComponentModel.ISupportInitialize)numCost).EndInit();
             flpSupplier.ResumeLayout(false);
@@ -617,18 +496,10 @@
         private NumericUpDown numReorder;
         private NumericUpDown numQty;
         private Label lblQty;
-        private Label lblLocation;
-        private TextBox txtLocation;
-        private FlowLayoutPanel flpImage;
-        private PictureBox picProduct;
-        private Button btnBrowse;
-        private Label lblImage;
         private NumericUpDown numPrice;
         private Label lblPrice;
         private NumericUpDown numCost;
         private Label lblCost;
-        private ComboBox cmbUom;
-        private Label lblUom;
         private FlowLayoutPanel flpSupplier;
         private ComboBox cmbSupplier;
         private Button btnNewSupplier;

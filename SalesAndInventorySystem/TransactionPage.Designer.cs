@@ -36,7 +36,6 @@
             dgvTransactions = new DataGridView();
             flpBottom = new FlowLayoutPanel();
             btnView = new Button();
-            btnVoid = new Button();
             btnReceiptLog = new Button();
             tlpMain.SuspendLayout();
             flpTop.SuspendLayout();
@@ -59,7 +58,7 @@
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 52F));
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            tlpMain.Size = new Size(1171, 523);
+            tlpMain.Size = new Size(810, 523);
             tlpMain.TabIndex = 0;
             // 
             // flpTop
@@ -76,7 +75,7 @@
             flpTop.Location = new Point(3, 3);
             flpTop.Name = "flpTop";
             flpTop.Padding = new Padding(0, 2, 0, 2);
-            flpTop.Size = new Size(1165, 46);
+            flpTop.Size = new Size(804, 46);
             flpTop.TabIndex = 0;
             flpTop.WrapContents = false;
             // 
@@ -201,20 +200,19 @@
             dgvTransactions.RowHeadersVisible = false;
             dgvTransactions.RowTemplate.Height = 32;
             dgvTransactions.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvTransactions.Size = new Size(1165, 409);
+            dgvTransactions.Size = new Size(804, 409);
             dgvTransactions.TabIndex = 1;
             // 
             // flpBottom
             // 
             flpBottom.BackColor = Color.Transparent;
             flpBottom.Controls.Add(btnView);
-            flpBottom.Controls.Add(btnVoid);
             flpBottom.Controls.Add(btnReceiptLog);
             flpBottom.Dock = DockStyle.Fill;
             flpBottom.Location = new Point(3, 470);
             flpBottom.Name = "flpBottom";
             flpBottom.Padding = new Padding(0, 2, 0, 2);
-            flpBottom.Size = new Size(1165, 50);
+            flpBottom.Size = new Size(804, 50);
             flpBottom.TabIndex = 2;
             flpBottom.WrapContents = false;
             // 
@@ -235,23 +233,6 @@
             btnView.UseVisualStyleBackColor = false;
             btnView.Click += btnView_Click;
             // 
-            // btnVoid
-            // 
-            btnVoid.BackColor = Color.FromArgb(220, 38, 38);
-            btnVoid.Cursor = Cursors.Hand;
-            btnVoid.FlatAppearance.BorderSize = 0;
-            btnVoid.FlatStyle = FlatStyle.Flat;
-            btnVoid.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnVoid.ForeColor = Color.White;
-            btnVoid.Location = new Point(230, 6);
-            btnVoid.Margin = new Padding(0, 4, 10, 4);
-            btnVoid.Name = "btnVoid";
-            btnVoid.Size = new Size(130, 40);
-            btnVoid.TabIndex = 1;
-            btnVoid.Text = "Void sale";
-            btnVoid.UseVisualStyleBackColor = false;
-            btnVoid.Click += btnVoid_Click;
-            // 
             // btnReceiptLog
             // 
             btnReceiptLog.BackColor = Color.FromArgb(226, 232, 240);
@@ -260,7 +241,7 @@
             btnReceiptLog.FlatStyle = FlatStyle.Flat;
             btnReceiptLog.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnReceiptLog.ForeColor = Color.FromArgb(30, 41, 59);
-            btnReceiptLog.Location = new Point(370, 6);
+            btnReceiptLog.Location = new Point(230, 6);
             btnReceiptLog.Margin = new Padding(0, 4, 10, 4);
             btnReceiptLog.Name = "btnReceiptLog";
             btnReceiptLog.Size = new Size(130, 40);
@@ -273,7 +254,7 @@
             // 
             Controls.Add(tlpMain);
             Name = "TransactionsPage";
-            Size = new Size(1211, 563);
+            Size = new Size(850, 563);
             tlpMain.ResumeLayout(false);
             flpTop.ResumeLayout(false);
             flpTop.PerformLayout();
@@ -296,7 +277,6 @@
         private System.Windows.Forms.DataGridView dgvTransactions;
         private System.Windows.Forms.FlowLayoutPanel flpBottom;
         private System.Windows.Forms.Button btnView;
-        private System.Windows.Forms.Button btnVoid;
         private System.Windows.Forms.Button btnReceiptLog;
     }
 }

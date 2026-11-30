@@ -123,7 +123,7 @@
             tabs.Location = new Point(20, 20);
             tabs.Name = "tabs";
             tabs.SelectedIndex = 0;
-            tabs.Size = new Size(844, 325);
+            tabs.Size = new Size(810, 523);
             tabs.TabIndex = 0;
             // 
             // tabUpdate
@@ -133,7 +133,7 @@
             tabUpdate.Location = new Point(4, 26);
             tabUpdate.Name = "tabUpdate";
             tabUpdate.Padding = new Padding(12);
-            tabUpdate.Size = new Size(836, 295);
+            tabUpdate.Size = new Size(802, 493);
             tabUpdate.TabIndex = 0;
             tabUpdate.Text = "Stock update";
             // 
@@ -154,7 +154,7 @@
             tlpUpdate.RowStyles.Add(new RowStyle(SizeType.Absolute, 134F));
             tlpUpdate.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpUpdate.RowStyles.Add(new RowStyle(SizeType.Absolute, 64F));
-            tlpUpdate.Size = new Size(812, 271);
+            tlpUpdate.Size = new Size(778, 469);
             tlpUpdate.TabIndex = 0;
             // 
             // pnlPick
@@ -166,7 +166,7 @@
             pnlPick.Location = new Point(3, 3);
             pnlPick.Name = "pnlPick";
             pnlPick.Padding = new Padding(12);
-            pnlPick.Size = new Size(806, 64);
+            pnlPick.Size = new Size(772, 64);
             pnlPick.TabIndex = 0;
             // 
             // flpFind
@@ -179,7 +179,7 @@
             flpFind.Location = new Point(12, 12);
             flpFind.Name = "flpFind";
             flpFind.Padding = new Padding(0, 2, 0, 2);
-            flpFind.Size = new Size(780, 38);
+            flpFind.Size = new Size(746, 38);
             flpFind.TabIndex = 0;
             flpFind.WrapContents = false;
             // 
@@ -190,7 +190,7 @@
             txtFind.Location = new Point(0, 8);
             txtFind.Margin = new Padding(0, 6, 10, 6);
             txtFind.Name = "txtFind";
-            txtFind.PlaceholderText = "Scan barcode or search SKU / name, then press Enter";
+            txtFind.PlaceholderText = "Search SKU / name, then press Enter";
             txtFind.Size = new Size(430, 25);
             txtFind.TabIndex = 0;
             // 
@@ -233,7 +233,7 @@
             pnlFields.Location = new Point(3, 73);
             pnlFields.Name = "pnlFields";
             pnlFields.Padding = new Padding(12);
-            pnlFields.Size = new Size(806, 128);
+            pnlFields.Size = new Size(772, 128);
             pnlFields.TabIndex = 1;
             // 
             // flpFields
@@ -245,7 +245,7 @@
             flpFields.FlowDirection = FlowDirection.TopDown;
             flpFields.Location = new Point(12, 12);
             flpFields.Name = "flpFields";
-            flpFields.Size = new Size(780, 102);
+            flpFields.Size = new Size(746, 102);
             flpFields.TabIndex = 0;
             flpFields.WrapContents = false;
             // 
@@ -441,7 +441,7 @@
             dgvBatch.RowHeadersVisible = false;
             dgvBatch.RowTemplate.Height = 32;
             dgvBatch.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvBatch.Size = new Size(806, 1);
+            dgvBatch.Size = new Size(772, 195);
             dgvBatch.TabIndex = 2;
             // 
             // colBatchSKU
@@ -518,10 +518,10 @@
             flpPost.Controls.Add(btnRemoveLine);
             flpPost.Controls.Add(btnRecover);
             flpPost.Dock = DockStyle.Fill;
-            flpPost.Location = new Point(3, 210);
+            flpPost.Location = new Point(3, 408);
             flpPost.Name = "flpPost";
             flpPost.Padding = new Padding(0, 2, 0, 2);
-            flpPost.Size = new Size(806, 58);
+            flpPost.Size = new Size(772, 58);
             flpPost.TabIndex = 3;
             flpPost.WrapContents = false;
             // 
@@ -918,7 +918,7 @@
             // 
             Controls.Add(tabs);
             Name = "StockPage";
-            Size = new Size(884, 365);
+            Size = new Size(850, 563);
             tabs.ResumeLayout(false);
             tabUpdate.ResumeLayout(false);
             tlpUpdate.ResumeLayout(false);

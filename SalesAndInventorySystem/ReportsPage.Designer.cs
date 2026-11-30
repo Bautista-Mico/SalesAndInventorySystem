@@ -54,7 +54,7 @@
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 63F));
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 73F));
-            tlpRoot.Size = new Size(1171, 319);
+            tlpRoot.Size = new Size(810, 517);
             tlpRoot.TabIndex = 0;
             // 
             // flpFilters
@@ -70,7 +70,7 @@
             flpFilters.Dock = DockStyle.Fill;
             flpFilters.Location = new Point(3, 3);
             flpFilters.Name = "flpFilters";
-            flpFilters.Size = new Size(1165, 57);
+            flpFilters.Size = new Size(804, 57);
             flpFilters.TabIndex = 0;
             flpFilters.WrapContents = false;
             // 
@@ -154,7 +154,7 @@
             tlpMiddle.Name = "tlpMiddle";
             tlpMiddle.RowCount = 1;
             tlpMiddle.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpMiddle.Size = new Size(1165, 177);
+            tlpMiddle.Size = new Size(804, 375);
             tlpMiddle.TabIndex = 1;
             // 
             // pnlChart
@@ -166,7 +166,7 @@
             pnlChart.Location = new Point(0, 0);
             pnlChart.Margin = new Padding(0, 0, 10, 0);
             pnlChart.Name = "pnlChart";
-            pnlChart.Size = new Size(456, 177);
+            pnlChart.Size = new Size(311, 375);
             pnlChart.TabIndex = 0;
             // 
             // chart
@@ -175,7 +175,7 @@
             chart.Dock = DockStyle.Fill;
             chart.Location = new Point(0, 0);
             chart.Name = "chart";
-            chart.Size = new Size(454, 175);
+            chart.Size = new Size(309, 373);
             chart.TabIndex = 0;
             // 
             // dgvReport
@@ -185,13 +185,13 @@
             dgvReport.AllowUserToResizeRows = false;
             dgvReport.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvReport.Dock = DockStyle.Fill;
-            dgvReport.Location = new Point(469, 3);
+            dgvReport.Location = new Point(324, 3);
             dgvReport.MultiSelect = false;
             dgvReport.Name = "dgvReport";
             dgvReport.ReadOnly = true;
             dgvReport.RowHeadersVisible = false;
             dgvReport.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvReport.Size = new Size(693, 171);
+            dgvReport.Size = new Size(477, 369);
             dgvReport.TabIndex = 1;
             // 
             // flpButtons
@@ -200,10 +200,10 @@
             flpButtons.Controls.Add(btnExport);
             flpButtons.Controls.Add(btnClear);
             flpButtons.Dock = DockStyle.Fill;
-            flpButtons.Location = new Point(3, 249);
+            flpButtons.Location = new Point(3, 447);
             flpButtons.Name = "flpButtons";
             flpButtons.Padding = new Padding(0, 11, 0, 0);
-            flpButtons.Size = new Size(1165, 67);
+            flpButtons.Size = new Size(804, 67);
             flpButtons.TabIndex = 2;
             flpButtons.WrapContents = false;
             // 
@@ -238,7 +238,7 @@
             Controls.Add(tlpRoot);
             Name = "ReportsPage";
             Padding = new Padding(20, 23, 20, 23);
-            Size = new Size(1211, 365);
+            Size = new Size(850, 563);
             tlpRoot.ResumeLayout(false);
             flpFilters.ResumeLayout(false);
             tlpMiddle.ResumeLayout(false);
