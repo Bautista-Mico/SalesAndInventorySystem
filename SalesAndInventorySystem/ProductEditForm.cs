@@ -17,7 +17,7 @@ public partial class ProductEditForm : Form
         _isNew = p == null; _p = p ?? new Product();
         Text = _isNew ? "Add product" : "Edit product";
 
-        cmbUom.Items.AddRange(ProductController.UnitsOfMeasure.Cast<object>().ToArray()); cmbUom.SelectedIndex = 0;
+        
         
 
         if (Ui.InDesigner) return;
@@ -34,13 +34,13 @@ public partial class ProductEditForm : Form
 
     private void Populate(Product p)
     {
-        txtSku.Text = p.SKU; txtName.Text = p.Name; txtDescription.Text = p.Description; txtSpec.Text = p.Specification; txtLocation.Text = p.StorageLocation;
+       
         if (!_isNew)
         {
             cmbCategory.SelectedItem = ((List<Category>)cmbCategory.DataSource).FirstOrDefault(c => c.CategoryId == p.CategoryId);
-            cmbSupplier.SelectedItem = ((List<Supplier>)cmbSupplier.DataSource).FirstOrDefault(s => s.SupplierId == (p.SupplierId ?? 0));
-            numCost.Value = p.UnitCost; numPrice.Value = p.SellingPrice; numQty.Value = p.QtyOnHand; numReorder.Value = Math.Max(1, p.ReorderPoint);
-            try { if (!string.IsNullOrEmpty(p.ImagePath) && File.Exists(p.ImagePath)) { using var fs0 = new FileStream(p.ImagePath, FileMode.Open, FileAccess.Read); using var tmp0 = Image.FromStream(fs0); picProduct.Image = new Bitmap(tmp0); } } catch { }
+            
+           
+           
         }
         // Who may change what
         txtSku.ReadOnly = !_isNew;
@@ -70,10 +70,8 @@ public partial class ProductEditForm : Form
         using var dlg = new OpenFileDialog { Filter = "Images|*.png;*.jpg;*.jpeg;*.bmp;*.gif" };
         if (dlg.ShowDialog(this) != DialogResult.OK) return;
         _imagePath = _ctl.StoreImage(dlg.FileName);
-        picProduct.Image?.Dispose();
         using var fs = new FileStream(_imagePath, FileMode.Open, FileAccess.Read);
         using var tmp = Image.FromStream(fs);
-        picProduct.Image = new Bitmap(tmp);
     });
 
     private void Save() => Ui.Guard(() =>
@@ -88,13 +86,10 @@ public partial class ProductEditForm : Form
             Specification = txtSpec.Text,
             CategoryId = (cmbCategory.SelectedItem as Category)?.CategoryId ?? 0,
             SupplierId = sup == null || sup.SupplierId == 0 ? null : sup.SupplierId,
-            UnitOfMeasure = cmbUom.Text,
             UnitCost = numCost.Value,
             SellingPrice = numPrice.Value,
             ImagePath = _imagePath,
-            StorageLocation = txtLocation.Text,
             QtyOnHand = (int)numQty.Value,
-            ReorderPoint = (int)numReorder.Value
         };
         // Fields the user may not change keep their stored values.
         if (!_isNew && !(Permissions.CanEditCatalog)) { p.SellingPrice = _p.SellingPrice; p.TaxGroup = _p.TaxGroup; p.DiscountEligible = _p.DiscountEligible; }

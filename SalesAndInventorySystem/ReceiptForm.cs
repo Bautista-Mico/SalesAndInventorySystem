@@ -20,10 +20,7 @@ public partial class ReceiptForm : Form
         if (Ui.InDesigner) return;
         Text = duplicate ? "Receipt (duplicate copy)" : "Receipt";
         lblInvoice.Text = "Invoice " + sale.InvoiceNo;
-        cmbTax.Visible = false;
-        txtTin.Visible = false;
-        txtTin.TextChanged += (s, e) => { if (!_saved && cmbTax.Text == "Business TIN") Rebuild(); };
-        txtTin.Visible = false;
+       
         Rebuild();
         FormClosing += (s, e) => EnsureSaved();
     }
@@ -36,8 +33,8 @@ public partial class ReceiptForm : Form
     {
         if (!_duplicate)
         {
-            try { _taxInfo = ReceiptController.ComposeTaxInfo(cmbTax.Text, txtTin.Text); }
-            catch (BusinessRuleException) { _taxInfo = "Business TIN: (pending)"; }
+           
+          
         }
         _content = _ctl.Build(_sale, _taxInfo, _duplicate);
         txtPreview.Text = _content;
@@ -49,8 +46,7 @@ public partial class ReceiptForm : Form
         if (_saved) return;
         try
         {
-            if (!_duplicate) { _taxInfo = ReceiptController.ComposeTaxInfo(cmbTax.Text, txtTin.Text); _content = _ctl.Build(_sale, _taxInfo, false); _ctl.SaveOriginal(_sale, _content, _taxInfo); }
-            _saved = true; cmbTax.Enabled = false; txtTin.Enabled = false;
+           
         }
         catch (BusinessRuleException ex) { Ui.Warn(ex.Message); }
     }
