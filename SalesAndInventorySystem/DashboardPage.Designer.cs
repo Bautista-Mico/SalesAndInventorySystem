@@ -53,7 +53,6 @@
             colLowStockSupplier = new DataGridViewTextBoxColumn();
             flpQuick = new FlowLayoutPanel();
             btnNewSale = new Button();
-            btnCatalog = new Button();
             btnStockUpdate = new Button();
             tlpMain.SuspendLayout();
             flpKpis.SuspendLayout();
@@ -83,7 +82,7 @@
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            tlpMain.Size = new Size(844, 325);
+            tlpMain.Size = new Size(810, 523);
             tlpMain.TabIndex = 0;
             // 
             // flpKpis
@@ -97,7 +96,7 @@
             flpKpis.Dock = DockStyle.Fill;
             flpKpis.Location = new Point(3, 3);
             flpKpis.Name = "flpKpis";
-            flpKpis.Size = new Size(838, 104);
+            flpKpis.Size = new Size(804, 104);
             flpKpis.TabIndex = 0;
             flpKpis.WrapContents = false;
             // 
@@ -291,7 +290,7 @@
             lblHeading.Location = new Point(0, 118);
             lblHeading.Margin = new Padding(0, 8, 8, 0);
             lblHeading.Name = "lblHeading";
-            lblHeading.Size = new Size(836, 28);
+            lblHeading.Size = new Size(802, 28);
             lblHeading.TabIndex = 1;
             lblHeading.Text = "Items at or below their reorder point";
             // 
@@ -335,7 +334,7 @@
             dgvLowStock.RowHeadersVisible = false;
             dgvLowStock.RowTemplate.Height = 32;
             dgvLowStock.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvLowStock.Size = new Size(838, 117);
+            dgvLowStock.Size = new Size(804, 315);
             dgvLowStock.TabIndex = 2;
             // 
             // colLowStockSKU
@@ -400,13 +399,12 @@
             // 
             flpQuick.BackColor = Color.Transparent;
             flpQuick.Controls.Add(btnNewSale);
-            flpQuick.Controls.Add(btnCatalog);
             flpQuick.Controls.Add(btnStockUpdate);
             flpQuick.Dock = DockStyle.Fill;
-            flpQuick.Location = new Point(3, 272);
+            flpQuick.Location = new Point(3, 470);
             flpQuick.Name = "flpQuick";
             flpQuick.Padding = new Padding(0, 2, 0, 2);
-            flpQuick.Size = new Size(838, 50);
+            flpQuick.Size = new Size(804, 50);
             flpQuick.TabIndex = 3;
             flpQuick.WrapContents = false;
             // 
@@ -421,28 +419,11 @@
             btnNewSale.Location = new Point(0, 6);
             btnNewSale.Margin = new Padding(0, 4, 10, 4);
             btnNewSale.Name = "btnNewSale";
-            btnNewSale.Size = new Size(150, 40);
+            btnNewSale.Size = new Size(365, 40);
             btnNewSale.TabIndex = 0;
             btnNewSale.Text = "New sale";
             btnNewSale.UseVisualStyleBackColor = false;
             btnNewSale.Click += btnNewSale_Click;
-            // 
-            // btnCatalog
-            // 
-            btnCatalog.BackColor = Color.FromArgb(226, 232, 240);
-            btnCatalog.Cursor = Cursors.Hand;
-            btnCatalog.FlatAppearance.BorderSize = 0;
-            btnCatalog.FlatStyle = FlatStyle.Flat;
-            btnCatalog.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnCatalog.ForeColor = Color.FromArgb(30, 41, 59);
-            btnCatalog.Location = new Point(160, 6);
-            btnCatalog.Margin = new Padding(0, 4, 10, 4);
-            btnCatalog.Name = "btnCatalog";
-            btnCatalog.Size = new Size(160, 40);
-            btnCatalog.TabIndex = 1;
-            btnCatalog.Text = "Product catalog";
-            btnCatalog.UseVisualStyleBackColor = false;
-            btnCatalog.Click += btnCatalog_Click;
             // 
             // btnStockUpdate
             // 
@@ -452,10 +433,10 @@
             btnStockUpdate.FlatStyle = FlatStyle.Flat;
             btnStockUpdate.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnStockUpdate.ForeColor = Color.FromArgb(30, 41, 59);
-            btnStockUpdate.Location = new Point(330, 6);
+            btnStockUpdate.Location = new Point(375, 6);
             btnStockUpdate.Margin = new Padding(0, 4, 10, 4);
             btnStockUpdate.Name = "btnStockUpdate";
-            btnStockUpdate.Size = new Size(150, 40);
+            btnStockUpdate.Size = new Size(436, 40);
             btnStockUpdate.TabIndex = 2;
             btnStockUpdate.Text = "Stock update";
             btnStockUpdate.UseVisualStyleBackColor = false;
@@ -465,7 +446,7 @@
             // 
             Controls.Add(tlpMain);
             Name = "DashboardPage";
-            Size = new Size(884, 365);
+            Size = new Size(850, 563);
             tlpMain.ResumeLayout(false);
             tlpMain.PerformLayout();
             flpKpis.ResumeLayout(false);
@@ -513,7 +494,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colLowStockSupplier;
         private System.Windows.Forms.FlowLayoutPanel flpQuick;
         private System.Windows.Forms.Button btnNewSale;
-        private System.Windows.Forms.Button btnCatalog;
         private System.Windows.Forms.Button btnStockUpdate;
     }
 }
